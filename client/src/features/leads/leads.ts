@@ -1,4 +1,4 @@
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { z } from 'zod';
 import { CLASS_OPTIONS, DISTRICT_OPTIONS, INTEREST_OPTIONS } from '@/config/tamil-nadu';
 import { api, ApiError } from '@/lib/api';
@@ -61,7 +61,10 @@ export type LeadPayload =
     };
 
 export function useCreateLead() {
+  const qc = useQueryClient();
   return useMutation({
+    // A signed-in student's request appears on their dashboard.
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['me', 'counselling'] }),
     mutationFn: (payload: LeadPayload) =>
       api<{ id: string; type: string }>('/leads', {
         method: 'POST',

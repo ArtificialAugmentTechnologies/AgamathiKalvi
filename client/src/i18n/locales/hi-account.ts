@@ -5,6 +5,7 @@ type DeepString<T> = { [K in keyof T]: T[K] extends string ? string : DeepString
 
 export const hiAccount: DeepString<typeof enAccount> = {
   auth: {
+    bubble: { login: 'नमस्ते!', signup: 'स्वागत है!' },
     loginTitle: 'फिर से स्वागत है',
     loginLead: 'अपने सहेजे गए परिणाम, चॉइस लिस्ट और काउंसलिंग बुकिंग देखने के लिए लॉग इन करें।',
     signupTitle: 'अपना मुफ़्त खाता बनाएँ',
@@ -27,12 +28,22 @@ export const hiAccount: DeepString<typeof enAccount> = {
       list: 'हर डिवाइस पर आपकी चॉइस लिस्ट',
       book: 'काउंसलिंग सत्र बुक करें',
     },
+    tabs: { label: 'स्टूडेंट पोर्टल', login: 'लॉग इन', signup: 'नए छात्र? रजिस्टर करें' },
+    confirmPassword: 'पासवर्ड की पुष्टि करें',
+    guidancePrefilled:
+      'हमने आपके मुफ़्त करियर मार्गदर्शन अनुरोध से विवरण भर दिए हैं। पूरा करने के लिए बस एक पासवर्ड चुनें।',
+    guidanceTitle: 'धन्यवाद! आपका अनुरोध मिल गया है।',
+    guidanceBody:
+      'पहली बार आए हैं? अपना स्टूडेंट पोर्टल खाता बनाएँ — आपके विवरण पहले से भरे हुए हैं। पहले से रजिस्टर हैं? नीचे लॉग इन करें।',
+    guidanceCta: 'मेरा खाता बनाएँ',
     otpSoon: 'मोबाइल OTP से लॉग इन जल्द आ रहा है।',
     welcome: 'स्वागत है, {{name}}!',
     loggedOut: 'आप लॉग आउट हो गए हैं।',
     errors: {
+      mismatch: 'दोनों पासवर्ड मेल नहीं खाते।',
+      invalidForm: 'कृपया चिह्नित विवरण जाँचें और फिर से कोशिश करें।',
       invalid: 'ईमेल या पासवर्ड गलत है।',
-      exists: 'इस ईमेल से पहले से एक खाता मौजूद है। लॉग इन करके देखें।',
+      exists: 'इस ईमेल से पहले से एक खाता मौजूद है। कृपया लॉग इन करें।',
       password: 'कम से कम 8 अक्षर इस्तेमाल करें, जिनमें अक्षर और अंक दोनों हों।',
     },
   },
@@ -50,6 +61,17 @@ export const hiAccount: DeepString<typeof enAccount> = {
 
   dashboard: {
     greeting: 'नमस्ते {{name}}',
+    counselling: {
+      title: 'आपके काउंसलिंग विवरण',
+      sent: '{{date}} को सहेजा गया',
+      none: 'अभी कोई काउंसलिंग अनुरोध नहीं है। "मुफ़्त करियर मार्गदर्शन" से भेजें।',
+      status: {
+        new: 'प्राप्त हुआ',
+        contacted: 'काउंसलर ने आपसे संपर्क किया',
+        converted: 'प्रवेश प्रक्रिया जारी',
+        closed: 'बंद',
+      },
+    },
     lead: 'आपके सहेजे गए परिणाम, चॉइस लिस्ट और काउंसलिंग सत्र — सब एक जगह।',
     tabs: {
       overview: 'सारांश',

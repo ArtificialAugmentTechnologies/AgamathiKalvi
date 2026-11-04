@@ -30,7 +30,7 @@ export function MobileNav() {
           variant="ghost"
           size="icon"
           aria-label={t('nav.menu')}
-          className="lg:hidden lg:in-data-compact:inline-flex!"
+          className="lg:hidden lg:in-data-compact:inline-flex! lg:in-data-partial:inline-flex!"
         >
           <Menu className="size-6" />
         </Button>

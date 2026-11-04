@@ -1,6 +1,7 @@
 import { enAccount } from './en-account';
 import { enTools } from './en-tools';
 import { enPages } from './en-pages';
+import { enGuide } from './en-guide';
 // English strings. `ta.ts` must mirror this shape (enforced by the Translation type).
 export const en = {
   brand: {
@@ -21,10 +22,22 @@ export const en = {
     studentLogin: 'Student\nLogin',
     // "\n" splits the navbar buttons over two lines; the mobile menu shows them on one.
     freeGuidance: 'Get Free\nCareer Guidance',
-    exploreCourses: 'Explore\nCourses',
     menu: 'Open menu',
     close: 'Close menu',
     mainNav: 'Main navigation',
+    howItWorks: 'How It Works',
+    howHeading: 'How we help',
+    howItems: {
+      services: { title: 'Our Services', desc: 'Plan your path after school' },
+      entrepreneurship: {
+        title: 'Our Entrepreneurship Support',
+        desc: 'From student to entrepreneur',
+      },
+      courses: { title: 'Discover Courses', desc: 'Courses and careers by stream' },
+      colleges: { title: 'Explore Colleges', desc: 'Colleges that match your cutoff' },
+      paths: { title: 'Find Career Paths', desc: 'Where each stream can take you' },
+      scholarships: { title: 'Check Scholarships', desc: 'Scholarships you can apply for' },
+    },
     careersHeading: 'Explore & programs',
     toolsHeading: 'Free tools',
     careerItems: {
@@ -47,6 +60,16 @@ export const en = {
       choiceList: { title: 'Choice List Builder', desc: 'Build and save your TNEA choices' },
       quiz: { title: 'Career Interest Quiz', desc: 'Find careers that fit you' },
       scholarships: { title: 'Scholarship Finder', desc: 'Scholarships you are eligible for' },
+      after12: { title: 'After +2 & UG', desc: 'Entrance exams after Class 12' },
+      afterUg: {
+        title: 'After UG (Degree) Entrance Exams',
+        desc: 'PG, government and career exams',
+      },
+      scholarshipDetails: { title: 'Scholarship Details', desc: 'Types of scholarships explained' },
+      productivity: {
+        title: 'College Productivity Hub',
+        desc: 'Study tools, skills and resources',
+      },
     },
   },
   common: {
@@ -205,10 +228,7 @@ export const en = {
     },
     testimonials: {
       eyebrow: 'Happy students',
-      title: "Don't take our word for it",
       subtitle: 'Hear from students we guided across Tamil Nadu.',
-      prev: 'Previous testimonials',
-      next: 'Next testimonials',
       clipsTitle: 'Watch their stories',
       clipTitle: 'Student testimonial video {{n}}',
     },
@@ -356,6 +376,7 @@ export const en = {
     notFoundBody: 'The page you are looking for does not exist or has moved.',
   },
   ...enPages,
+  ...enGuide,
   ...enTools,
   ...enAccount,
 };

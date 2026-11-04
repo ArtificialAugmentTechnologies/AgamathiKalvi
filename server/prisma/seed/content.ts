@@ -75,12 +75,16 @@ export const siteSettings: Record<string, unknown> = {
   ],
   contact: {
     addressLines: ['No. 25/1, 2nd Floor', 'Vinayagar Koil Street', 'Salem, Tamil Nadu'],
-    // Old site listed 603001, which is not a Salem pincode — confirm before launch.
-    pincode: null,
+    addressLinesTa: ['எண் 25/1, 2-ஆம் தளம்', 'விநாயகர் கோயில் தெரு', 'சேலம், தமிழ்நாடு'],
+    addressLinesHi: ['नं. 25/1, दूसरी मंज़िल', 'विनायगर कोइल स्ट्रीट', 'सेलम, तमिलनाडु'],
+    // As given by Agamathi (Oct 2026). Note: 603001 is a Chengalpattu code; Salem codes start 636.
+    pincode: '603001',
     phones: ['+91 97892 88421', '+91 95979 11182', '+91 95004 44376', '+91 95979 18886'],
     emails: ['helpdesk@agamathikalvi.com', 'support@agamathikalvi.com'],
     whatsapp: '919789288421',
     hours: 'Mon – Sat, 9:00 AM – 7:00 PM',
+    hoursTa: 'திங்கள் – சனி, காலை 9:00 – மாலை 7:00',
+    hoursHi: 'सोम – शनि, सुबह 9:00 – शाम 7:00',
     mapQuery: 'Vinayagar Koil Street, Salem, Tamil Nadu',
   },
   socials: {

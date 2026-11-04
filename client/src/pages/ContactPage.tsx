@@ -17,6 +17,8 @@ import { useBookCounselling } from '@/features/booking/useBookCounselling';
 import { leadErrorKey, mobileField, nameField, useCreateLead } from '@/features/leads/leads';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { useSettings, useWhatsAppNumber } from '@/hooks/useSettings';
+import { useLanguage } from '@/i18n';
+import { contactAddress, contactHours } from '@/lib/format';
 
 const schema = z.object({
   name: nameField,
@@ -37,6 +39,7 @@ export default function ContactPage() {
   const [params, setParams] = useSearchParams();
   const createLead = useCreateLead();
   const contact = settings?.contact;
+  const lang = useLanguage();
   usePageMeta(t('pages.contact'));
 
   // Old links like /contact?intent=counselling open the booking dialog directly.
@@ -76,9 +79,7 @@ export default function ContactPage() {
     }
   });
 
-  const address = contact
-    ? [...contact.addressLines, contact.pincode].filter(Boolean).join(', ')
-    : '';
+  const address = contact ? contactAddress(lang, contact) : '';
   const mapQuery = encodeURIComponent(contact?.mapQuery ?? address);
 
   return (
@@ -206,7 +207,7 @@ export default function ContactPage() {
               </InfoRow>
               {contact.hours && (
                 <InfoRow icon={<Clock />} label={t('contactPage.hours')}>
-                  {contact.hours}
+                  {contactHours(lang, contact)}
                 </InfoRow>
               )}
             </ul>

@@ -10,7 +10,7 @@ import { Button } from '@/components/ui/button';
 import { useScholarships } from '@/features/tools/api';
 import { COMMUNITIES, type Scholarship } from '@/features/tools/types';
 import { usePageMeta } from '@/hooks/usePageMeta';
-import { formatInrShort, localized } from '@/lib/format';
+import { formatInrShort, localized, translated } from '@/lib/format';
 import { cn } from '@/lib/utils';
 
 const CLASSES = ['class10', 'class11', 'class12'] as const;
@@ -163,12 +163,17 @@ function ScholarshipCard({ s, index }: { s: Scholarship; index: number }) {
               {localized(lang, s.name, s.nameTa, s.nameHi)}
             </h2>
             <p className="text-sm text-muted-foreground">
-              {t('scholarshipsPage.provider')}: {s.provider}
+              {t('scholarshipsPage.provider')}:{' '}
+              {translated(lang, s.translations, 'provider', s.provider)}
             </p>
-            <p className="mt-3 text-sm leading-relaxed">{s.description}</p>
+            <p className="mt-3 text-sm leading-relaxed">
+              {translated(lang, s.translations, 'description', s.description)}
+            </p>
             <p className="mt-3 text-sm">
               <span className="font-semibold">{t('scholarshipsPage.amount')}: </span>
-              <span className="text-primary">{s.amount}</span>
+              <span className="text-primary">
+                {translated(lang, s.translations, 'amount', s.amount)}
+              </span>
             </p>
             <ul className="mt-4 flex flex-wrap gap-2">
               {(tags.length ? tags : [t('scholarshipsPage.eligibility.allStudents')]).map((tag) => (

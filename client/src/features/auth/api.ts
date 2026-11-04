@@ -16,7 +16,20 @@ export function useMe() {
   });
 }
 
-export type SignupInput = { name: string; email: string; password: string; phone?: string };
+export type SignupInput = {
+  name: string;
+  email: string;
+  password: string;
+  phone: string;
+  classLevel: string;
+  district: string;
+  interest: string;
+  cutoff?: number;
+  message?: string;
+  mode: 'phone' | 'video' | 'office';
+  preferredTime: 'morning' | 'afternoon' | 'evening';
+  leadId?: string;
+};
 export type LoginInput = { email: string; password: string };
 
 export function useLogin() {

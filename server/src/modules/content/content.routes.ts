@@ -43,6 +43,7 @@ contentRouter.get('/blog', async (_req, res) => {
         titleTa: true,
         titleHi: true,
         excerpt: true,
+        translations: true,
         coverUrl: true,
         pdfUrl: true,
         readingMins: true,

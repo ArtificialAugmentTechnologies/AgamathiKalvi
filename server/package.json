@@ -15,6 +15,7 @@
     "db:migrate": "dotenv -e ../.env -- prisma migrate dev",
     "db:deploy": "dotenv -e ../.env -- prisma migrate deploy",
     "db:seed": "dotenv -e ../.env -- tsx prisma/seed.ts",
+    "db:translations": "dotenv -e ../.env -- tsx prisma/seed.ts --translations-only",
     "db:reset": "dotenv -e ../.env -- prisma migrate reset --force",
     "db:studio": "dotenv -e ../.env -- prisma studio",
     "postinstall": "prisma generate"

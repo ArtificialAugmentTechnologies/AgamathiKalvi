@@ -28,11 +28,11 @@ const ITEMS: {
 const k = 'programPages.careerTuner.entrepreneur' as const;
 
 /** "From Student to Entrepreneur": a 3D hero box, the five support cards and a CTA to the StudentPreneur page. */
-export function EntrepreneurSupport() {
+export function EntrepreneurSupport({ className = 'mt-20' }: { className?: string }) {
   const { t } = useTranslation();
 
   return (
-    <div className="mt-20" aria-labelledby="entrepreneur-title">
+    <div className={className} aria-labelledby="entrepreneur-title">
       <Reveal className="mx-auto max-w-4xl">
         <TiltCard max={12} radius="rounded-[2rem]">
           {/* Animated gradient rim around the box. */}

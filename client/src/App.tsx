@@ -25,6 +25,12 @@ const PredictorPage = lazy(() => import('@/pages/tools/PredictorPage'));
 const ChoiceListPage = lazy(() => import('@/pages/tools/ChoiceListPage'));
 const QuizPage = lazy(() => import('@/pages/tools/QuizPage'));
 const ScholarshipsPage = lazy(() => import('@/pages/tools/ScholarshipsPage'));
+const EntranceExamsPage = lazy(() => import('@/pages/tools/EntranceExamsPage'));
+const ScholarshipDetailsPage = lazy(() => import('@/pages/tools/ScholarshipDetailsPage'));
+const ProductivityHubPage = lazy(() => import('@/pages/tools/ProductivityHubPage'));
+const HowItWorksPage = lazy(() => import('@/pages/HowItWorksPage'));
+const CareerPathsPage = lazy(() => import('@/pages/CareerPathsPage'));
+const EntrepreneurshipPage = lazy(() => import('@/pages/EntrepreneurshipPage'));
 const LoginPage = lazy(() => import('@/pages/account/LoginPage'));
 const SignupPage = lazy(() => import('@/pages/account/SignupPage'));
 const DashboardPage = lazy(() => import('@/pages/account/DashboardPage'));
@@ -61,6 +67,13 @@ export function App() {
         <Route path="tools/choice-list" element={<ChoiceListPage />} />
         <Route path="tools/career-quiz" element={<QuizPage />} />
         <Route path="tools/scholarships" element={<ScholarshipsPage />} />
+        <Route path="tools/after-12-exams" element={<EntranceExamsPage level="after12" />} />
+        <Route path="tools/after-ug-exams" element={<EntranceExamsPage level="afterUg" />} />
+        <Route path="tools/scholarship-details" element={<ScholarshipDetailsPage />} />
+        <Route path="tools/productivity-hub" element={<ProductivityHubPage />} />
+        <Route path="how-it-works" element={<HowItWorksPage />} />
+        <Route path="career-paths" element={<CareerPathsPage />} />
+        <Route path="entrepreneurship-support" element={<EntrepreneurshipPage />} />
         <Route path="login" element={<LoginPage />} />
         <Route path="signup" element={<SignupPage />} />
         <Route

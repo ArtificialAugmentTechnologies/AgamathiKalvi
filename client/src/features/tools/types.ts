@@ -1,3 +1,5 @@
+import type { Translations } from '@/types/content';
+
 export const COMMUNITIES = ['OC', 'BC', 'BCM', 'MBC', 'SC', 'SCA', 'ST'] as const;
 export type Community = (typeof COMMUNITIES)[number];
 
@@ -52,6 +54,7 @@ export type Scholarship = {
   gender: 'female' | 'male' | 'any';
   streams: string[];
   link: string | null;
+  translations?: Translations;
   isSample: boolean;
 };
 

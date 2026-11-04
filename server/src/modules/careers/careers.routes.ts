@@ -57,6 +57,7 @@ careersRouter.get('/', async (req, res) => {
         titleTa: true,
         titleHi: true,
         summary: true,
+        translations: true,
         entry: true,
         cluster: true,
         salaryMin: true,

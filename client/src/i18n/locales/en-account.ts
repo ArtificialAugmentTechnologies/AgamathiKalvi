@@ -2,6 +2,7 @@
 
 export const enAccount = {
   auth: {
+    bubble: { login: 'Hi again!', signup: 'Welcome!' },
     loginTitle: 'Welcome back',
     loginLead: 'Log in to see your saved results, choice list and counselling bookings.',
     signupTitle: 'Create your free account',
@@ -24,12 +25,22 @@ export const enAccount = {
       list: 'Your choice list on every device',
       book: 'Book counselling sessions',
     },
+    tabs: { label: 'Student Portal', login: 'Log in', signup: 'New student? Register' },
+    confirmPassword: 'Confirm password',
+    guidancePrefilled:
+      'We have filled in the details from your free career guidance request. Just choose a password to finish.',
+    guidanceTitle: 'Thank you! Your request has been received.',
+    guidanceBody:
+      'First time here? Create your Student Portal account — your details are already filled in. Already registered? Log in below.',
+    guidanceCta: 'Create my account',
     otpSoon: 'Login with mobile OTP is coming soon.',
     welcome: 'Welcome, {{name}}!',
     loggedOut: 'You have logged out.',
     errors: {
+      mismatch: 'The two passwords do not match.',
+      invalidForm: 'Please check the highlighted details and try again.',
       invalid: 'Email or password is incorrect.',
-      exists: 'An account with this email already exists. Try logging in.',
+      exists: 'An account with this email already exists. Please log in.',
       password: 'Use at least 8 characters, with letters and numbers.',
     },
   },
@@ -47,6 +58,17 @@ export const enAccount = {
 
   dashboard: {
     greeting: 'Hi {{name}}',
+    counselling: {
+      title: 'Your counselling details',
+      sent: 'Saved on {{date}}',
+      none: 'No counselling request yet. Use "Get Free Career Guidance" to send one.',
+      status: {
+        new: 'Received',
+        contacted: 'Counsellor contacted you',
+        converted: 'Admission in progress',
+        closed: 'Closed',
+      },
+    },
     lead: 'Your saved results, choice list and counselling sessions — all in one place.',
     tabs: {
       overview: 'Overview',

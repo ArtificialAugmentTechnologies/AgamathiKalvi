@@ -1,8 +1,8 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { LogIn } from 'lucide-react';
+import { LogIn, UserPlus } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, Navigate, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { toast } from 'sonner';
 import { z } from 'zod';
 import { Button } from '@/components/ui/button';
@@ -10,6 +10,7 @@ import { Field, fieldAria, Input } from '@/components/ui/form-controls';
 import type { TKey } from '@/config/navigation';
 import { useLogin, useMe } from '@/features/auth/api';
 import { AuthLayout } from '@/features/auth/AuthLayout';
+import type { AuthLocationState } from '@/features/auth/handoff';
 import { PasswordInput } from '@/features/auth/PasswordInput';
 import { safeNext } from '@/features/auth/safeNext';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -26,6 +27,9 @@ export default function LoginPage() {
   usePageMeta(t('pages.login'));
   const [params] = useSearchParams();
   const next = safeNext(params.get('next'));
+  const search = params.get('next') ? `?next=${encodeURIComponent(next)}` : '';
+  // Set when the student just sent "Get Free Career Guidance".
+  const guidance = (useLocation().state as AuthLocationState)?.guidance;
   const navigate = useNavigate();
   const { data: user } = useMe();
   const login = useLogin();
@@ -59,7 +63,18 @@ export default function LoginPage() {
       : null;
 
   return (
-    <AuthLayout title={t('auth.loginTitle')} lead={t('auth.loginLead')}>
+    <AuthLayout mode="login" title={t('auth.loginTitle')} lead={t('auth.loginLead')}>
+      {guidance && (
+        <div className="mb-6 rounded-2xl border border-primary/30 bg-clay-soft/40 p-4">
+          <p className="font-semibold">{t('auth.guidanceTitle')}</p>
+          <p className="mt-1 text-sm text-muted-foreground">{t('auth.guidanceBody')}</p>
+          <Button asChild size="sm" className="mt-3">
+            <Link to={`/signup${search}`} state={{ guidance }}>
+              <UserPlus /> {t('auth.guidanceCta')}
+            </Link>
+          </Button>
+        </div>
+      )}
       <form onSubmit={onSubmit} noValidate className="space-y-4">
         <Field id="lg-email" label={t('auth.email')} error={err('email')}>
           <Input
@@ -89,10 +104,11 @@ export default function LoginPage() {
       <p className="mt-6 text-center text-sm text-muted-foreground">
         {t('auth.noAccount')}{' '}
         <Link
-          to={`/signup${params.get('next') ? `?next=${encodeURIComponent(next)}` : ''}`}
+          to={`/signup${search}`}
+          state={guidance ? { guidance } : undefined}
           className="font-semibold text-primary hover:underline"
         >
-          {t('nav.signup')}
+          {t('auth.tabs.signup')}
         </Link>
       </p>
       <p className="mt-2 text-center text-xs text-muted-foreground">{t('auth.otpSoon')}</p>

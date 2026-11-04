@@ -1,6 +1,7 @@
 import { taAccount } from './ta-account';
 import { taTools } from './ta-tools';
 import { taPages } from './ta-pages';
+import { taGuide } from './ta-guide';
 // Tamil strings — first draft, to be reviewed by a fluent Tamil speaker before launch.
 import type { Translation } from './en';
 
@@ -17,15 +18,39 @@ export const ta: Translation = {
     tools: 'கருவிகள்',
     media: 'ஊடகம்',
     blog: 'வலைப்பதிவு',
-    contact: 'தொடர்புக்கு',
+    contact: 'தொடர்பு',
     login: 'உள்நுழைய',
     signup: 'பதிவு செய்ய',
     studentLogin: 'மாணவர்\nஉள்நுழைவு',
     freeGuidance: 'இலவச தொழில்\nவழிகாட்டுதல்',
-    exploreCourses: 'படிப்புகளை\nஆராயுங்கள்',
     menu: 'பட்டியலைத் திற',
     close: 'பட்டியலை மூடு',
     mainNav: 'முதன்மை வழிசெலுத்தல்',
+    howItWorks: 'செயல்முறை',
+    howHeading: 'நாங்கள் எப்படி உதவுகிறோம்',
+    howItems: {
+      services: {
+        title: 'எங்கள் சேவைகள்',
+        desc: 'பள்ளிக்குப் பிறகு உங்கள் பாதையைத் திட்டமிடுங்கள்',
+      },
+      entrepreneurship: {
+        title: 'எங்கள் தொழில்முனைவு ஆதரவு',
+        desc: 'மாணவர் முதல் தொழில்முனைவோர் வரை',
+      },
+      courses: {
+        title: 'படிப்புகளைக் கண்டறியுங்கள்',
+        desc: 'பிரிவு வாரியாகப் படிப்புகளும் தொழில்களும்',
+      },
+      colleges: { title: 'கல்லூரிகளை ஆராயுங்கள்', desc: 'உங்கள் கட்ஆஃபுக்கு ஏற்ற கல்லூரிகள்' },
+      paths: {
+        title: 'தொழில் பாதைகளைக் கண்டறியுங்கள்',
+        desc: 'ஒவ்வொரு பிரிவும் எங்கு அழைத்துச் செல்லும்',
+      },
+      scholarships: {
+        title: 'உதவித்தொகைகளைப் பாருங்கள்',
+        desc: 'நீங்கள் விண்ணப்பிக்கக்கூடிய உதவித்தொகைகள்',
+      },
+    },
     careersHeading: 'ஆராய்க & திட்டங்கள்',
     toolsHeading: 'இலவச கருவிகள்',
     careerItems: {
@@ -54,6 +79,19 @@ export const ta: Translation = {
       },
       quiz: { title: 'தொழில் ஆர்வ வினாடி வினா', desc: 'உங்களுக்குப் பொருத்தமான தொழில்கள்' },
       scholarships: { title: 'உதவித்தொகை தேடல்', desc: 'நீங்கள் தகுதியான உதவித்தொகைகள்' },
+      after12: {
+        title: '+2 & UG-க்குப் பிறகு',
+        desc: '12-ஆம் வகுப்புக்குப் பிறகான நுழைவுத் தேர்வுகள்',
+      },
+      afterUg: {
+        title: 'பட்டப்படிப்புக்குப் பிறகான நுழைவுத் தேர்வுகள்',
+        desc: 'முதுநிலை, அரசு மற்றும் தொழில் தேர்வுகள்',
+      },
+      scholarshipDetails: { title: 'உதவித்தொகை விவரங்கள்', desc: 'உதவித்தொகை வகைகள் விளக்கம்' },
+      productivity: {
+        title: 'கல்லூரி உற்பத்தித்திறன் மையம்',
+        desc: 'படிப்புக் கருவிகள், திறன்கள், வளங்கள்',
+      },
     },
   },
   common: {
@@ -212,10 +250,7 @@ export const ta: Translation = {
     },
     testimonials: {
       eyebrow: 'மகிழ்ச்சியான மாணவர்கள்',
-      title: 'எங்கள் வார்த்தையை மட்டும் நம்ப வேண்டாம்',
       subtitle: 'தமிழ்நாடு முழுவதும் நாங்கள் வழிகாட்டிய மாணவர்களின் அனுபவங்கள்.',
-      prev: 'முந்தைய சான்றுகள்',
-      next: 'அடுத்த சான்றுகள்',
       clipsTitle: 'அவர்களின் அனுபவங்களைப் பாருங்கள்',
       clipTitle: 'மாணவர் அனுபவக் காணொளி {{n}}',
     },
@@ -363,6 +398,7 @@ export const ta: Translation = {
     notFoundBody: 'நீங்கள் தேடும் பக்கம் இல்லை அல்லது இடம் மாறியுள்ளது.',
   },
   ...taPages,
+  ...taGuide,
   ...taTools,
   ...taAccount,
 };

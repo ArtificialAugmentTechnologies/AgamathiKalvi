@@ -2,6 +2,8 @@ import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useCallback, useEffect, useRef, type TouchEvent } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useLanguage } from '@/i18n';
+import { localized, translated } from '@/lib/format';
 import type { MediaItem } from '@/types/content';
 
 type Props = {
@@ -13,6 +15,7 @@ type Props = {
 /** Full-screen photo viewer with arrow-key, button and swipe navigation. */
 export function Lightbox({ items, index, onIndexChange }: Props) {
   const { t } = useTranslation();
+  const lang = useLanguage();
   const open = index !== null && items[index] !== undefined;
   const item = open ? items[index] : undefined;
 
@@ -59,15 +62,17 @@ export function Lightbox({ items, index, onIndexChange }: Props) {
         >
           {item && (
             <>
-              <DialogPrimitive.Title className="sr-only">{item.title}</DialogPrimitive.Title>
+              <DialogPrimitive.Title className="sr-only">
+                {localized(lang, item.title, item.titleTa, item.titleHi)}
+              </DialogPrimitive.Title>
               <img
                 key={item.id}
                 src={item.url ?? ''}
-                alt={item.title}
+                alt={localized(lang, item.title, item.titleTa, item.titleHi)}
                 className="max-h-[80vh] max-w-full rounded-2xl object-contain shadow-2xl animate-in fade-in-0 zoom-in-95"
               />
               <p className="mt-4 text-center text-sm text-white/80">
-                {item.event} ·{' '}
+                {item.event && translated(lang, item.translations, 'event', item.event)} ·{' '}
                 {t('mediaPage.position', { current: (index ?? 0) + 1, total: items.length })}
               </p>
               {items.length > 1 && (

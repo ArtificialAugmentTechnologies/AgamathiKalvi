@@ -1,8 +1,9 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { CalendarCheck, Check, Clock, LogIn, MapPin, Phone, Video } from 'lucide-react';
+import { CalendarCheck, Clock, LogIn, MapPin, Phone, Video } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { useForm, type FieldPath, type UseFormRegisterReturn } from 'react-hook-form';
+import { useForm, type FieldPath } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
+import { useLanguage } from '@/i18n';
 import { useNavigate } from 'react-router-dom';
 import { z } from 'zod';
 import { WhatsAppIcon } from '@/components/icons/BrandIcons';
@@ -10,7 +11,12 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import { Field, fieldAria, Input, Select, Textarea } from '@/components/ui/form-controls';
 import type { TKey } from '@/config/navigation';
-import { CLASS_OPTIONS, DISTRICT_OPTIONS, INTEREST_OPTIONS, OUTSIDE_TN } from '@/config/tamil-nadu';
+import {
+  CLASS_OPTIONS,
+  DISTRICT_OPTIONS,
+  districtName,
+  INTEREST_OPTIONS,
+} from '@/config/tamil-nadu';
 import {
   classField,
   districtField,
@@ -24,6 +30,8 @@ import { useWhatsAppNumber } from '@/hooks/useSettings';
 import { cn } from '@/lib/utils';
 import { useMe } from '@/features/auth/api';
 import type { BookingPreset } from './BookingProvider';
+import type { GuidanceHandoff } from '@/features/auth/handoff';
+import { ChoiceChip, Stepper } from './formParts';
 
 const schema = z.object({
   name: nameField,
@@ -62,6 +70,7 @@ type Props = { open: boolean; onOpenChange: (open: boolean) => void; preset: Boo
 
 export default function BookingDialog({ open, onOpenChange, preset }: Props) {
   const { t } = useTranslation();
+  const lang = useLanguage();
   const [step, setStep] = useState(0);
   const [submitted, setSubmitted] = useState<FormValues | null>(null);
   const createLead = useCreateLead();
@@ -70,6 +79,7 @@ export default function BookingDialog({ open, onOpenChange, preset }: Props) {
   const navigate = useNavigate();
   const toLogin = !!preset.thenLogin && !user;
   const [countdown, setCountdown] = useState(LOGIN_REDIRECT_SECONDS);
+  const [leadId, setLeadId] = useState<string | null>(null);
 
   const form = useForm<FormValues>({
     resolver: zodResolver(schema),
@@ -121,7 +131,22 @@ export default function BookingDialog({ open, onOpenChange, preset }: Props) {
 
   const goToLogin = () => {
     handleOpenChange(false);
-    navigate('/login');
+    const guidance: GuidanceHandoff | undefined = submitted
+      ? {
+          leadId: leadId ?? undefined,
+          name: submitted.name,
+          phone: submitted.phone,
+          email: submitted.email || undefined,
+          classLevel: submitted.classLevel,
+          district: submitted.district,
+          interest: submitted.interest,
+          cutoff: submitted.cutoff || undefined,
+          message: submitted.message || undefined,
+          mode: submitted.mode,
+          preferredTime: submitted.preferredTime,
+        }
+      : undefined;
+    navigate('/login', { state: { guidance } });
   };
 
   // Free-guidance flow: count down on the success screen, then open the Student Login.
@@ -142,7 +167,7 @@ export default function BookingDialog({ open, onOpenChange, preset }: Props) {
   };
 
   const onSubmit = handleSubmit(async (values) => {
-    await createLead.mutateAsync({
+    const lead = await createLead.mutateAsync({
       type: 'counselling',
       source: 'booking-modal',
       name: values.name,
@@ -157,6 +182,7 @@ export default function BookingDialog({ open, onOpenChange, preset }: Props) {
       message: values.message || undefined,
       website: values.website,
     });
+    setLeadId(lead.id);
     setSubmitted(values);
   });
 
@@ -220,7 +246,7 @@ export default function BookingDialog({ open, onOpenChange, preset }: Props) {
               {t('booking.subtitle')}
             </DialogDescription>
 
-            <Stepper step={step} />
+            <Stepper step={step} steps={STEPS.map((s) => s.key)} />
 
             {/* Honeypot: hidden from people, tempting for bots. */}
             <input
@@ -298,7 +324,7 @@ export default function BookingDialog({ open, onOpenChange, preset }: Props) {
                         </option>
                         {DISTRICT_OPTIONS.map((d) => (
                           <option key={d} value={d}>
-                            {d === OUTSIDE_TN ? t('options.outsideTn') : d}
+                            {districtName(d, lang)}
                           </option>
                         ))}
                       </Select>
@@ -435,69 +461,5 @@ export default function BookingDialog({ open, onOpenChange, preset }: Props) {
         )}
       </DialogContent>
     </Dialog>
-  );
-}
-
-function Stepper({ step }: { step: number }) {
-  const { t } = useTranslation();
-  return (
-    <ol
-      className="mt-5 flex items-center gap-2"
-      aria-label={t('booking.stepOf', { current: step + 1, total: STEPS.length })}
-    >
-      {STEPS.map((s, i) => (
-        <li
-          key={s.key}
-          className="flex flex-1 items-center gap-2"
-          aria-current={i === step ? 'step' : undefined}
-        >
-          <span
-            className={cn(
-              'grid size-7 shrink-0 place-items-center rounded-full text-xs font-semibold transition-colors',
-              i < step && 'bg-success text-white',
-              i === step && 'bg-primary text-primary-foreground',
-              i > step && 'bg-muted text-muted-foreground',
-            )}
-          >
-            {i < step ? <Check className="size-4" aria-hidden /> : i + 1}
-          </span>
-          <span
-            className={cn(
-              'hidden text-xs font-medium sm:inline',
-              i !== step && 'text-muted-foreground',
-            )}
-          >
-            {t(s.key)}
-          </span>
-          {i < STEPS.length - 1 && <span className="h-px flex-1 bg-border" aria-hidden />}
-        </li>
-      ))}
-    </ol>
-  );
-}
-
-function ChoiceChip({
-  name,
-  value,
-  checked,
-  label,
-  register,
-}: {
-  name: string;
-  value: string;
-  checked: boolean;
-  label: string;
-  register: UseFormRegisterReturn;
-}) {
-  return (
-    <label
-      className={cn(
-        'cursor-pointer rounded-full border px-3.5 py-2 text-sm transition-colors has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring/50',
-        checked ? 'border-primary bg-primary text-primary-foreground' : 'hover:border-primary/50',
-      )}
-    >
-      <input type="radio" value={value} className="sr-only" {...register} name={name} />
-      {label}
-    </label>
   );
 }

@@ -14,11 +14,15 @@ export type Stat = {
 
 export type ContactSettings = {
   addressLines: string[];
+  addressLinesTa?: string[];
+  addressLinesHi?: string[];
   pincode: string | null;
   phones: string[];
   emails: string[];
   whatsapp: string;
   hours?: string;
+  hoursTa?: string;
+  hoursHi?: string;
   mapQuery?: string;
 };
 
@@ -42,6 +46,9 @@ export type Testimonial = {
   avatarUrl: string | null;
 };
 
+/** Tamil/Hindi versions of long text fields, e.g. { ta: { summary: "…" } }. Missing → English. */
+export type Translations = Partial<Record<'ta' | 'hi', Record<string, string>>> | null;
+
 export type BlogCard = {
   id: string;
   slug: string;
@@ -49,6 +56,7 @@ export type BlogCard = {
   titleTa: string | null;
   titleHi: string | null;
   excerpt: string;
+  translations?: Translations;
   coverUrl: string | null;
   pdfUrl: string | null;
   readingMins: number;
@@ -69,6 +77,7 @@ export type TeamMember = {
   roleTa: string | null;
   roleHi: string | null;
   bio: string | null;
+  translations?: Translations;
   photoUrl: string | null;
 };
 
@@ -82,6 +91,7 @@ export type MediaItem = {
   youtubeId: string | null;
   year: number;
   event: string | null;
+  translations?: Translations;
 };
 
 export type StreamRef = {
@@ -99,6 +109,7 @@ export type CareerSummary = {
   titleTa: string | null;
   titleHi: string | null;
   summary: string;
+  translations?: Translations;
   entry: 'after10' | 'after12';
   cluster: string;
   salaryMin: number | null;

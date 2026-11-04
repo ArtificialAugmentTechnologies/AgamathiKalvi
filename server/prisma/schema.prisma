@@ -127,6 +127,7 @@ model User {
   choiceLists   ChoiceList[]
   quizResults   QuizResult[]
   savedResults  SavedResult[]
+  leads         Lead[]            @relation("LeadStudent")
 
   @@index([role])
 }
@@ -139,6 +140,8 @@ model StudentProfile {
   school     String?
   district   String?
   community  Community?
+  /// TNEA cutoff (out of 200), entered at registration or on the profile
+  cutoff     Float?
   /// e.g. { "maths": 98, "physics": 92, "chemistry": 95 }
   marks      Json?
   /// string[]
@@ -183,6 +186,9 @@ model Lead {
   notes         String?    @db.Text
   assignedToId  String?
   assignedTo    User?      @relation("LeadAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
+  /// The student account this request belongs to (set at registration)
+  userId        String?
+  user          User?      @relation("LeadStudent", fields: [userId], references: [id], onDelete: SetNull)
   bookings      Booking[]
   createdAt     DateTime   @default(now())
   updatedAt     DateTime   @updatedAt
@@ -190,6 +196,7 @@ model Lead {
   @@index([type, status])
   @@index([createdAt])
   @@index([assignedToId])
+  @@index([userId])
 }
 
 model CounsellingSlot {
@@ -242,33 +249,35 @@ model Stream {
 }
 
 model Career {
-  id          String        @id @default(cuid())
-  slug        String        @unique
-  title       String
-  titleTa     String?
-  titleHi     String?
-  streamId    String
-  stream      Stream        @relation(fields: [streamId], references: [id], onDelete: Restrict)
-  entry       CareerEntry
+  id              String        @id @default(cuid())
+  slug            String        @unique
+  title           String
+  titleTa         String?
+  titleHi         String?
+  streamId        String
+  stream          Stream        @relation(fields: [streamId], references: [id], onDelete: Restrict)
+  entry           CareerEntry
   /// Groups careers for the interest quiz, e.g. "technology", "healthcare"
-  cluster     String
-  summary     String
-  overview    String        @db.Text
-  eligibility String        @db.Text
+  cluster         String
+  summary         String
+  overview        String        @db.Text
+  eligibility     String        @db.Text
   /// string[] of entrance exams
-  exams       Json
+  exams           Json
   /// string[] of top Tamil Nadu colleges for this career
-  topColleges Json
-  scholarshipNote String?   @db.Text
+  topColleges     Json
+  scholarshipNote String?       @db.Text
   /// Annual salary range in INR
-  salaryMin   Int?
-  salaryMax   Int?
-  futureScope String        @db.Text
-  status      ContentStatus @default(published)
+  salaryMin       Int?
+  salaryMax       Int?
+  futureScope     String        @db.Text
+  /// { "ta": { summary, overview, eligibility, futureScope }, "hi": { ... } }
+  translations    Json?
+  status          ContentStatus @default(published)
   /// True when the copy was drafted by the dev team and still needs expert review
-  needsReview Boolean       @default(false)
-  createdAt   DateTime      @default(now())
-  updatedAt   DateTime      @updatedAt
+  needsReview     Boolean       @default(false)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
 
   @@index([streamId])
   @@index([cluster])
@@ -276,29 +285,31 @@ model Career {
 }
 
 model Scholarship {
-  id          String   @id @default(cuid())
-  slug        String   @unique
-  name        String
-  nameTa      String?
-  nameHi      String?
-  provider    String
-  description String   @db.Text
-  amount      String
+  id           String   @id @default(cuid())
+  slug         String   @unique
+  name         String
+  nameTa       String?
+  nameHi       String?
+  provider     String
+  description  String   @db.Text
+  amount       String
   /// ClassLevel[]
-  classLevels Json
+  classLevels  Json
   /// Community[]; empty = open to all
-  communities Json
+  communities  Json
   /// Max annual family income in INR; null = no limit
-  incomeMax   Int?
-  gender      Gender   @default(any)
+  incomeMax    Int?
+  gender       Gender   @default(any)
   /// StreamKind[]; empty = any stream
-  streams     Json
-  link        String?
-  deadline    String?
-  isSample    Boolean  @default(false)
-  needsReview Boolean  @default(false)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  streams      Json
+  link         String?
+  deadline     String?
+  /// { "ta": { provider, description, amount }, "hi": { ... } }
+  translations Json?
+  isSample     Boolean  @default(false)
+  needsReview  Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
 }
 
 // ─────────────────────── Colleges & cutoffs ───────────────────────
@@ -435,26 +446,28 @@ model BlogCategory {
 }
 
 model BlogPost {
-  id          String        @id @default(cuid())
-  slug        String        @unique
-  title       String
-  titleTa     String?
-  titleHi     String?
-  excerpt     String
+  id           String        @id @default(cuid())
+  slug         String        @unique
+  title        String
+  titleTa      String?
+  titleHi      String?
+  excerpt      String
   /// Markdown body
-  body        String        @db.Text
-  coverUrl    String?
+  body         String        @db.Text
+  /// { "ta": { excerpt, body }, "hi": { ... } }
+  translations Json?
+  coverUrl     String?
   /// Optional downloadable attachment (e.g. legacy PDFs)
-  pdfUrl      String?
-  readingMins Int           @default(3)
-  categoryId  String?
-  category    BlogCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
-  status      ContentStatus @default(draft)
-  comingSoon  Boolean       @default(false)
-  needsReview Boolean       @default(false)
-  publishedAt DateTime?
-  createdAt   DateTime      @default(now())
-  updatedAt   DateTime      @updatedAt
+  pdfUrl       String?
+  readingMins  Int           @default(3)
+  categoryId   String?
+  category     BlogCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  status       ContentStatus @default(draft)
+  comingSoon   Boolean       @default(false)
+  needsReview  Boolean       @default(false)
+  publishedAt  DateTime?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
 
   @@index([status, publishedAt])
   @@index([categoryId])
@@ -477,35 +490,39 @@ model Testimonial {
 }
 
 model TeamMember {
-  id        String   @id @default(cuid())
-  name      String
-  role      String
-  roleTa    String?
-  roleHi    String?
-  bio       String?  @db.Text
-  photoUrl  String?
-  order     Int      @default(0)
-  published Boolean  @default(true)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id           String   @id @default(cuid())
+  name         String
+  role         String
+  roleTa       String?
+  roleHi       String?
+  bio          String?  @db.Text
+  /// { "ta": { bio }, "hi": { bio } }
+  translations Json?
+  photoUrl     String?
+  order        Int      @default(0)
+  published    Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
 
   @@index([published, order])
 }
 
 model MediaItem {
-  id        String    @id @default(cuid())
-  type      MediaType
-  title     String
-  titleTa   String?
-  titleHi   String?
+  id           String    @id @default(cuid())
+  type         MediaType
+  title        String
+  titleTa      String?
+  titleHi      String?
   /// Image URL (photo/press) — null for YouTube videos
-  url       String?
-  youtubeId String?
-  year      Int
-  event     String?
-  order     Int       @default(0)
-  createdAt DateTime  @default(now())
-  updatedAt DateTime  @updatedAt
+  url          String?
+  youtubeId    String?
+  year         Int
+  event        String?
+  /// { "ta": { title, event }, "hi": { ... } }
+  translations Json?
+  order        Int       @default(0)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
 
   @@index([type, year])
 }

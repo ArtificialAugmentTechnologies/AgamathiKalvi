@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useLanguage } from '@/i18n';
 import { Link } from 'react-router-dom';
 import { TiltCard } from '@/components/common/TiltCard';
-import { formatInrShort, localized } from '@/lib/format';
+import { formatInrShort, localized, translated } from '@/lib/format';
 import type { CareerSummary } from '@/types/content';
 
 export function CareerCard({ career }: { career: CareerSummary }) {
@@ -27,7 +27,9 @@ export function CareerCard({ career }: { career: CareerSummary }) {
         <h3 className="mt-4 text-xl leading-snug font-semibold">
           {localized(lang, career.title, career.titleTa, career.titleHi)}
         </h3>
-        <p className="mt-2 flex-1 text-sm text-muted-foreground">{career.summary}</p>
+        <p className="mt-2 flex-1 text-sm text-muted-foreground">
+          {translated(lang, career.translations, 'summary', career.summary)}
+        </p>
         <div className="mt-5 flex items-center justify-between gap-3 border-t pt-4 text-sm">
           {career.salaryMin ? (
             <span className="inline-flex items-center gap-1 text-muted-foreground">

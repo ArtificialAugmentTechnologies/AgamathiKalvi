@@ -1,11 +1,12 @@
 import { Save } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useLanguage } from '@/i18n';
 import { toast } from 'sonner';
 import { ChipGroup } from '@/components/common/ChipGroup';
 import { Button } from '@/components/ui/button';
 import { Field, Input, Select } from '@/components/ui/form-controls';
-import { INTEREST_OPTIONS, TN_DISTRICTS } from '@/config/tamil-nadu';
+import { districtName, INTEREST_OPTIONS, TN_DISTRICTS } from '@/config/tamil-nadu';
 import { COMMUNITIES } from '@/features/tools/types';
 import { useProfile, useUpdateProfile, type Profile } from './api';
 
@@ -14,6 +15,7 @@ const SUBJECTS = ['maths', 'physics', 'chemistry'] as const;
 
 export function ProfilePanel() {
   const { t } = useTranslation();
+  const lang = useLanguage();
   const { data } = useProfile();
   const update = useUpdateProfile();
   const [name, setName] = useState('');
@@ -25,6 +27,7 @@ export function ProfilePanel() {
     community: null,
     marks: null,
     interests: null,
+    cutoff: null,
   });
 
   // Fill the form once the saved profile arrives.
@@ -112,7 +115,7 @@ export function ProfilePanel() {
               <option value="">{t('forms.labels.select')}</option>
               {TN_DISTRICTS.map((d) => (
                 <option key={d} value={d}>
-                  {d}
+                  {districtName(d, lang)}
                 </option>
               ))}
             </Select>
@@ -145,6 +148,20 @@ export function ProfilePanel() {
             ))}
           </div>
         </fieldset>
+        <Field id="pf-cutoff" label={t('booking.cutoff')} hint={t('booking.cutoffHint')}>
+          <Input
+            id="pf-cutoff"
+            type="number"
+            inputMode="decimal"
+            min={0}
+            max={200}
+            step="0.5"
+            value={p.cutoff ?? ''}
+            onChange={(e) =>
+              setP({ ...p, cutoff: e.target.value === '' ? null : Number(e.target.value) })
+            }
+          />
+        </Field>
         <ChipGroup
           label={t('dashboard.profile.interests')}
           anyLabel="—"

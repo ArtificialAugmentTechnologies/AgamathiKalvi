@@ -1,6 +1,7 @@
 import { hiAccount } from './hi-account';
 import { hiTools } from './hi-tools';
 import { hiPages } from './hi-pages';
+import { hiGuide } from './hi-guide';
 // Hindi strings — first draft, to be reviewed by a fluent Hindi speaker before launch.
 import type { Translation } from './en';
 
@@ -22,10 +23,22 @@ export const hi: Translation = {
     signup: 'साइन अप',
     studentLogin: 'स्टूडेंट\nलॉग इन',
     freeGuidance: 'मुफ़्त करियर\nमार्गदर्शन',
-    exploreCourses: 'कोर्स\nदेखें',
     menu: 'मेनू खोलें',
     close: 'मेनू बंद करें',
     mainNav: 'मुख्य नेविगेशन',
+    howItWorks: 'यह कैसे काम करता है',
+    howHeading: 'हम कैसे मदद करते हैं',
+    howItems: {
+      services: { title: 'हमारी सेवाएँ', desc: 'स्कूल के बाद अपनी राह तय करें' },
+      entrepreneurship: {
+        title: 'हमारा उद्यमिता सहयोग',
+        desc: 'छात्र से उद्यमी तक',
+      },
+      courses: { title: 'कोर्स खोजें', desc: 'स्ट्रीम के अनुसार कोर्स और करियर' },
+      colleges: { title: 'कॉलेज देखें', desc: 'आपके कटऑफ़ से मेल खाते कॉलेज' },
+      paths: { title: 'करियर पथ खोजें', desc: 'हर स्ट्रीम आपको कहाँ ले जा सकती है' },
+      scholarships: { title: 'छात्रवृत्तियाँ देखें', desc: 'जिनके लिए आप आवेदन कर सकते हैं' },
+    },
     careersHeading: 'खोजें और कार्यक्रम',
     toolsHeading: 'मुफ़्त टूल्स',
     careerItems: {
@@ -48,6 +61,13 @@ export const hi: Translation = {
       choiceList: { title: 'चॉइस लिस्ट बिल्डर', desc: 'अपनी TNEA पसंद बनाएँ और सहेजें' },
       quiz: { title: 'करियर रुचि क्विज़', desc: 'अपने लिए सही करियर खोजें' },
       scholarships: { title: 'छात्रवृत्ति खोजक', desc: 'जिन छात्रवृत्तियों के आप पात्र हैं' },
+      after12: { title: '+2 और UG के बाद', desc: '12वीं के बाद की प्रवेश परीक्षाएँ' },
+      afterUg: {
+        title: 'UG (डिग्री) के बाद प्रवेश परीक्षाएँ',
+        desc: 'PG, सरकारी और करियर परीक्षाएँ',
+      },
+      scholarshipDetails: { title: 'छात्रवृत्ति विवरण', desc: 'छात्रवृत्तियों के प्रकार समझें' },
+      productivity: { title: 'कॉलेज प्रोडक्टिविटी हब', desc: 'पढ़ाई के टूल, कौशल और संसाधन' },
     },
   },
   common: {
@@ -205,10 +225,7 @@ export const hi: Translation = {
     },
     testimonials: {
       eyebrow: 'ख़ुश छात्र',
-      title: 'सिर्फ़ हमारी बात न मानें',
       subtitle: 'पूरे तमिलनाडु में हमारे मार्गदर्शित छात्रों से सुनें।',
-      prev: 'पिछले प्रशंसापत्र',
-      next: 'अगले प्रशंसापत्र',
       clipsTitle: 'उनकी कहानियाँ देखें',
       clipTitle: 'छात्र प्रशंसापत्र वीडियो {{n}}',
     },
@@ -357,6 +374,7 @@ export const hi: Translation = {
     notFoundBody: 'आप जो पेज ढूँढ रहे हैं वह मौजूद नहीं है या कहीं और चला गया है।',
   },
   ...hiPages,
+  ...hiGuide,
   ...hiTools,
   ...hiAccount,
 };

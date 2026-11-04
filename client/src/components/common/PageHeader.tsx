@@ -12,6 +12,8 @@ type PageHeaderProps = {
   className?: string;
   /** Animated topic illustration shown on the right on large screens. */
   art?: HeaderArtKey;
+  /** Custom right-hand illustration (large screens), used instead of `art`. */
+  aside?: ReactNode;
 };
 
 /** Standard top-of-page band used by every inner page. */
@@ -22,6 +24,7 @@ export function PageHeader({
   children,
   className,
   art,
+  aside,
 }: PageHeaderProps) {
   const lang = useLanguage();
 
@@ -33,6 +36,7 @@ export function PageHeader({
         className={cn(
           'container-page relative grid grid-cols-1 items-center gap-10 py-16 sm:py-20 lg:py-20',
           art && 'lg:grid-cols-[1.35fr_0.65fr]',
+          aside && 'lg:grid-cols-[1.1fr_0.9fr]',
         )}
       >
         <div>
@@ -61,7 +65,11 @@ export function PageHeader({
             </div>
           )}
         </div>
-        {art && <HeaderArt art={art} className="hidden lg:block" />}
+        {aside ? (
+          <div className="hidden lg:block">{aside}</div>
+        ) : (
+          art && <HeaderArt art={art} className="hidden lg:block" />
+        )}
       </div>
     </section>
   );

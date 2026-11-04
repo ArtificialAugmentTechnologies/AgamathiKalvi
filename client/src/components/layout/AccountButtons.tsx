@@ -7,15 +7,37 @@ import { useLogout, useMe } from '@/features/auth/api';
 import { useBookCounselling } from '@/features/booking/useBookCounselling';
 import { cn } from '@/lib/utils';
 
+/** Mobile menu: long (e.g. Tamil) labels wrap inside the button instead of overflowing it. */
+const WRAP = 'h-auto min-h-11 py-2 text-center whitespace-normal';
+
 /** The CTA labels carry a "\n": two short lines keep the buttons narrow in the navbar. */
 const TWO_LINE =
   'h-11 rounded-2xl px-3 py-1 text-center text-[13px] leading-tight whitespace-pre-line';
 
-/** Navbar (desktop): explore-courses, student-login and free-guidance CTAs when signed out; avatar + name linking to the dashboard when signed in. */
-export function AccountButtons() {
+/** Navbar (desktop): "Get Free Career Guidance", shown to signed-out visitors right after the links. */
+export function FreeGuidanceButton() {
   const { t } = useTranslation();
   const { data: user, isPending } = useMe();
   const book = useBookCounselling();
+  if (isPending || user) return null;
+
+  return (
+    // data-collapse: dropped (after Student Login) when the navbar can't fit on one line.
+    <Button
+      size="sm"
+      onClick={() => book({ thenLogin: true })}
+      data-collapse="3"
+      className={cn(TWO_LINE, 'hidden md:inline-flex data-collapsed:hidden!')}
+    >
+      {t('nav.freeGuidance')}
+    </Button>
+  );
+}
+
+/** Navbar (desktop): Student Login when signed out; avatar + name linking to the dashboard when signed in. */
+export function AccountButtons() {
+  const { t } = useTranslation();
+  const { data: user, isPending } = useMe();
 
   if (isPending) return <span className="hidden h-9 w-24 lg:inline-block" aria-hidden />;
 
@@ -38,42 +60,23 @@ export function AccountButtons() {
   }
 
   return (
-    <>
-      {/* data-collapse: the navbar drops these, Explore first, when they don't fit on one line. */}
-      <Button
-        variant="outline"
-        size="sm"
-        asChild
-        data-collapse="2"
-        className={cn(TWO_LINE, 'hidden md:inline-flex data-collapsed:hidden!')}
-      >
-        <Link to="/careers">{t('nav.exploreCourses')}</Link>
-      </Button>
-      <Button
-        variant="ghost"
-        size="sm"
-        asChild
-        data-collapse="2.5"
-        className={cn(TWO_LINE, 'hidden gap-1.5 px-2 md:inline-flex data-collapsed:hidden!')}
-      >
-        <Link to="/login">
-          <LogIn aria-hidden />
-          {t('nav.studentLogin')}
-        </Link>
-      </Button>
-      <Button
-        size="sm"
-        onClick={() => book({ thenLogin: true })}
-        data-collapse="3"
-        className={cn(TWO_LINE, 'hidden md:inline-flex data-collapsed:hidden!')}
-      >
-        {t('nav.freeGuidance')}
-      </Button>
-    </>
+    // data-collapse: the first thing the navbar drops when it can't fit on one line.
+    <Button
+      variant="ghost"
+      size="sm"
+      asChild
+      data-collapse="2.5"
+      className={cn(TWO_LINE, 'hidden gap-1.5 px-2 md:inline-flex data-collapsed:hidden!')}
+    >
+      <Link to="/login">
+        <LogIn aria-hidden />
+        {t('nav.studentLogin')}
+      </Link>
+    </Button>
   );
 }
 
-/** Mobile menu: Student Login, Sign up and Explore Courses when signed out (Free Career Guidance sits below it); dashboard and logout when signed in. */
+/** Mobile menu: Student Login and Sign up when signed out (Free Career Guidance sits below it); dashboard and logout when signed in. */
 export function MobileAccountButtons({ onNavigate }: { onNavigate: () => void }) {
   const { t } = useTranslation();
   const { data: user } = useMe();
@@ -107,22 +110,15 @@ export function MobileAccountButtons({ onNavigate }: { onNavigate: () => void })
   }
 
   return (
-    <div className="space-y-2">
-      <div className="grid grid-cols-2 gap-2">
-        <Button variant="outline" asChild>
-          <Link to="/login" onClick={onNavigate}>
-            <LogIn /> {t('nav.studentLogin').replace('\n', ' ')}
-          </Link>
-        </Button>
-        <Button variant="secondary" asChild>
-          <Link to="/signup" onClick={onNavigate}>
-            {t('nav.signup')}
-          </Link>
-        </Button>
-      </div>
-      <Button variant="outline" className="w-full" asChild>
-        <Link to="/careers" onClick={onNavigate}>
-          {t('nav.exploreCourses').replace('\n', ' ')}
+    <div className="grid grid-cols-2 gap-2">
+      <Button variant="outline" asChild className={WRAP}>
+        <Link to="/login" onClick={onNavigate}>
+          <LogIn /> {t('nav.studentLogin').replace('\n', ' ')}
+        </Link>
+      </Button>
+      <Button variant="secondary" asChild className={WRAP}>
+        <Link to="/signup" onClick={onNavigate}>
+          {t('nav.signup')}
         </Link>
       </Button>
     </div>

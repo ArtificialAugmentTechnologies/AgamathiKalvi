@@ -38,6 +38,9 @@ export function toLeadData(input: CreateLeadInput): Prisma.LeadCreateInput {
   }
 }
 
-export async function createLead(input: CreateLeadInput) {
-  return prisma.lead.create({ data: toLeadData(input), select: { id: true, type: true } });
+/** `userId`: a signed-in student's counselling request is saved against their account. */
+export async function createLead(input: CreateLeadInput, userId?: string) {
+  const data = toLeadData(input);
+  if (userId && input.type === 'counselling') data.user = { connect: { id: userId } };
+  return prisma.lead.create({ data, select: { id: true, type: true } });
 }

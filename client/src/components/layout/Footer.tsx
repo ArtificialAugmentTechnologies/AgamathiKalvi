@@ -5,6 +5,8 @@ import { Link } from 'react-router-dom';
 import { FacebookIcon, InstagramIcon, YouTubeIcon } from '@/components/icons/BrandIcons';
 import { careerLinks, footerQuickLinks, toolLinks, type TKey } from '@/config/navigation';
 import { useSettings } from '@/hooks/useSettings';
+import { useLanguage } from '@/i18n';
+import { contactAddress, contactHours } from '@/lib/format';
 import { Logo } from './Logo';
 
 const linkClass =
@@ -14,6 +16,7 @@ export function Footer() {
   const { t } = useTranslation();
   const { data } = useSettings();
   const contact = data?.contact;
+  const lang = useLanguage();
   const socials = data?.socials;
   const year = new Date().getFullYear();
 
@@ -84,10 +87,7 @@ export function Footer() {
             <h2 className="sr-only">{t('footer.contact')}</h2>
             <ul className="grid gap-4 rounded-2xl border border-ink-border bg-ink-2/60 p-5 text-sm sm:grid-cols-2 lg:grid-cols-4">
               <ContactItem Icon={MapPin}>
-                <address className="not-italic">
-                  {contact.addressLines.join(', ')}
-                  {contact.pincode ? ` – ${contact.pincode}` : ''}
-                </address>
+                <address className="not-italic">{contactAddress(lang, contact)}</address>
               </ContactItem>
               <ContactItem Icon={Phone}>
                 {contact.phones.map((p) => (
@@ -103,7 +103,9 @@ export function Footer() {
                   </a>
                 ))}
               </ContactItem>
-              {contact.hours && <ContactItem Icon={Clock}>{contact.hours}</ContactItem>}
+              {contact.hours && (
+                <ContactItem Icon={Clock}>{contactHours(lang, contact)}</ContactItem>
+              )}
             </ul>
           </div>
         )}

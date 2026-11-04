@@ -8,8 +8,8 @@ import { Navbar } from './Navbar';
 
 export function SiteLayout() {
   const { t } = useTranslation();
-  const { pathname } = useLocation();
-  useScrollToTopOnNavigate(pathname);
+  const { pathname, hash } = useLocation();
+  useScrollToTopOnNavigate(pathname, hash);
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -55,8 +55,42 @@ function PageFallback() {
   );
 }
 
-function useScrollToTopOnNavigate(pathname: string) {
+function useScrollToTopOnNavigate(pathname: string, hash: string) {
   useEffect(() => {
-    if (!window.location.hash) window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [pathname]);
+    if (!hash) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      return;
+    }
+    // Links like /careers#engineering-courses: wait for the (lazy) page to render the target.
+    let tries = 0;
+    const timer = window.setInterval(() => {
+      const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+      if (target || ++tries > 40) {
+        window.clearInterval(timer);
+        target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 100);
+    return () => window.clearInterval(timer);
+  }, [pathname, hash]);
+
+  // Clicking a link to the page you are already on (navbar, logo, footer…) goes back to its top.
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      // Router links cancel the default click, so `defaultPrevented` is not checked here.
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      const link = (e.target as Element | null)?.closest?.('a[href]');
+      if (!(link instanceof HTMLAnchorElement) || link.target === '_blank') return;
+      if (link.origin !== window.location.origin || link.hash) return;
+      if (link.pathname === window.location.pathname) {
+        const start = window.scrollY;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        // Some browsers skip smooth scrolling on busy pages; jump if it never started.
+        window.setTimeout(() => {
+          if (window.scrollY === start) window.scrollTo({ top: 0, behavior: 'instant' });
+        }, 400);
+      }
+    };
+    document.addEventListener('click', onClick);
+    return () => document.removeEventListener('click', onClick);
+  }, []);
 }

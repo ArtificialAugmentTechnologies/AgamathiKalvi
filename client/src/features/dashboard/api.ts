@@ -9,6 +9,7 @@ export type Profile = {
   community: string | null;
   marks: { maths?: number; physics?: number; chemistry?: number } | null;
   interests: string[] | null;
+  cutoff: number | null;
 };
 
 export type SavedResult = {
@@ -39,6 +40,24 @@ export type Booking = {
   notes: string | null;
   slot: { startsAt: string; endsAt: string; mode: Mode };
 };
+
+/** A counselling request saved against the account (from registration or a later booking form). */
+export type CounsellingRequest = {
+  id: string;
+  status: 'new' | 'contacted' | 'converted' | 'closed';
+  classLevel: string | null;
+  district: string | null;
+  message: string | null;
+  preferredTime: 'morning' | 'afternoon' | 'evening' | null;
+  meta: { interest?: string; cutoff?: number; mode?: Mode } | null;
+  createdAt: string;
+};
+
+export const useMyCounselling = () =>
+  useQuery({
+    queryKey: ['me', 'counselling'],
+    queryFn: () => api<CounsellingRequest[]>('/me/counselling'),
+  });
 
 export const useProfile = () =>
   useQuery({

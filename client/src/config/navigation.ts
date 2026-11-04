@@ -1,16 +1,21 @@
 import type { ParseKeys } from 'i18next';
 import {
+  Award,
   BookOpen,
+  Building2,
   Calculator,
+  ClipboardCheck,
   Compass,
   GraduationCap,
   Globe2,
   ListOrdered,
   Music2,
   Rocket,
+  Route,
   School,
   Sparkles,
   Target,
+  Trophy,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -88,11 +93,85 @@ export const toolLinks: NavChild[] = [
     desc: 'nav.toolItems.scholarships.desc',
     icon: BookOpen,
   },
+  {
+    to: '/tools/after-12-exams',
+    title: 'nav.toolItems.after12.title',
+    desc: 'nav.toolItems.after12.desc',
+    icon: ClipboardCheck,
+  },
+  {
+    to: '/tools/after-ug-exams',
+    title: 'nav.toolItems.afterUg.title',
+    desc: 'nav.toolItems.afterUg.desc',
+    icon: Trophy,
+  },
+  {
+    to: '/tools/scholarship-details',
+    title: 'nav.toolItems.scholarshipDetails.title',
+    desc: 'nav.toolItems.scholarshipDetails.desc',
+    icon: Award,
+  },
+  {
+    to: '/tools/productivity-hub',
+    title: 'nav.toolItems.productivity.title',
+    desc: 'nav.toolItems.productivity.desc',
+    icon: Rocket,
+  },
+];
+
+/** "Our Services": the four ways to explore options after school (shown on that page). */
+export const serviceLinks: NavChild[] = [
+  {
+    to: '/careers',
+    title: 'nav.howItems.courses.title',
+    desc: 'nav.howItems.courses.desc',
+    icon: Compass,
+  },
+  {
+    to: '/tools/college-predictor',
+    title: 'nav.howItems.colleges.title',
+    desc: 'nav.howItems.colleges.desc',
+    icon: Building2,
+  },
+  {
+    to: '/career-paths',
+    title: 'nav.howItems.paths.title',
+    desc: 'nav.howItems.paths.desc',
+    icon: Route,
+  },
+  {
+    to: '/tools/scholarships',
+    title: 'nav.howItems.scholarships.title',
+    desc: 'nav.howItems.scholarships.desc',
+    icon: GraduationCap,
+  },
+];
+
+/** "How It Works" menu. */
+export const howLinks: NavChild[] = [
+  {
+    to: '/how-it-works',
+    title: 'nav.howItems.services.title',
+    desc: 'nav.howItems.services.desc',
+    icon: Compass,
+  },
+  {
+    to: '/entrepreneurship-support',
+    title: 'nav.howItems.entrepreneurship.title',
+    desc: 'nav.howItems.entrepreneurship.desc',
+    icon: Rocket,
+  },
 ];
 
 export type NavItem =
   | { kind: 'link'; to: string; label: TKey }
-  | { kind: 'menu'; id: string; label: TKey; heading: TKey; children: NavChild[] };
+  | {
+      kind: 'menu';
+      id: string;
+      label: TKey;
+      heading: TKey;
+      children: NavChild[];
+    };
 
 export const mainNav: NavItem[] = [
   { kind: 'link', to: '/', label: 'nav.home' },
@@ -113,6 +192,13 @@ export const mainNav: NavItem[] = [
   },
   { kind: 'link', to: '/media', label: 'nav.media' },
   { kind: 'link', to: '/contact', label: 'nav.contact' },
+  {
+    kind: 'menu',
+    id: 'how',
+    label: 'nav.howItWorks',
+    heading: 'nav.howHeading',
+    children: howLinks,
+  },
 ];
 
 export const footerQuickLinks: { to: string; label: TKey }[] = [

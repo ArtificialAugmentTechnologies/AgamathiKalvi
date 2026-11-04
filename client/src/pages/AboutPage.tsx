@@ -10,7 +10,7 @@ import { TiltCard } from '@/components/common/TiltCard';
 import { useTeam } from '@/features/content/api';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { useSettings } from '@/hooks/useSettings';
-import { localized } from '@/lib/format';
+import { localized, translated } from '@/lib/format';
 
 const JOURNEY = ['start', 'schools', 'students', 'districts', 'programs', 'next'] as const;
 
@@ -125,9 +125,11 @@ export default function AboutPage() {
             </div>
             <blockquote className="relative space-y-5 font-serif text-lg leading-relaxed sm:text-xl">
               <Quote className="size-10 text-ink-accent" aria-hidden />
-              {founder.bio!.split('\n\n').map((para) => (
-                <p key={para.slice(0, 24)}>{para}</p>
-              ))}
+              {translated(lang, founder.translations, 'bio', founder.bio!)
+                .split('\n\n')
+                .map((para) => (
+                  <p key={para.slice(0, 24)}>{para}</p>
+                ))}
             </blockquote>
           </div>
         </section>

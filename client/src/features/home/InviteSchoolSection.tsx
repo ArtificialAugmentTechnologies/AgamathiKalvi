@@ -2,13 +2,14 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { CheckCircle2, Languages, School, Users } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
+import { useLanguage } from '@/i18n';
 import { toast } from 'sonner';
 import { Reveal } from '@/components/common/Reveal';
 import { SectionHeading } from '@/components/common/SectionHeading';
 import { Button } from '@/components/ui/button';
 import { Field, fieldAria, Input, Select } from '@/components/ui/form-controls';
 import type { TKey } from '@/config/navigation';
-import { CLASS_OPTIONS, DISTRICT_OPTIONS, OUTSIDE_TN } from '@/config/tamil-nadu';
+import { CLASS_OPTIONS, DISTRICT_OPTIONS, districtName } from '@/config/tamil-nadu';
 import {
   leadErrorKey,
   schoolInviteForm,
@@ -24,6 +25,7 @@ const POINTS = [
 
 export function InviteSchoolSection() {
   const { t } = useTranslation();
+  const lang = useLanguage();
   const createLead = useCreateLead();
   const { register, handleSubmit, reset, formState } = useForm<SchoolInviteForm>({
     resolver: zodResolver(schoolInviteForm),
@@ -124,7 +126,7 @@ export function InviteSchoolSection() {
                 </option>
                 {DISTRICT_OPTIONS.map((d) => (
                   <option key={d} value={d}>
-                    {d === OUTSIDE_TN ? t('options.outsideTn') : d}
+                    {districtName(d, lang)}
                   </option>
                 ))}
               </Select>

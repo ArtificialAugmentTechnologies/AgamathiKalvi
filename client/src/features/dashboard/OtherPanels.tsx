@@ -1,6 +1,7 @@
 import { CloudCheck, FileDown, ListOrdered } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from '@/i18n';
+import { districtName } from '@/config/tamil-nadu';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { useBlogCards } from '@/features/home/api';
@@ -31,7 +32,7 @@ export function ChoicesPanel() {
                 <p className="truncate text-xs text-muted-foreground">
                   {c.branch.code} ·{' '}
                   {localized(lang, c.branch.name, c.branch.nameTa, c.branch.nameHi)} ·{' '}
-                  {c.college.district}
+                  {districtName(c.college.district, lang)}
                 </p>
               </div>
             </li>

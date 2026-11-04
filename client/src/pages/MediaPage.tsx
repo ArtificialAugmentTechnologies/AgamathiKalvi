@@ -11,6 +11,8 @@ import { useMedia } from '@/features/content/api';
 import { Lightbox } from '@/features/media/Lightbox';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { useSettings } from '@/hooks/useSettings';
+import { useLanguage } from '@/i18n';
+import { localized, translated } from '@/lib/format';
 import { cn } from '@/lib/utils';
 
 const VALUES = [
@@ -34,6 +36,12 @@ export default function MediaPage() {
     [photos],
   );
   const shown = event ? photos.filter((p) => p.event === event) : photos;
+  const lang = useLanguage();
+  // Album names are filter values in English; show them in the current language.
+  const eventLabel = (e: string) => {
+    const p = photos.find((x) => x.event === e);
+    return p ? translated(lang, p.translations, 'event', e) : e;
+  };
 
   return (
     <>
@@ -62,7 +70,7 @@ export default function MediaPage() {
                   : 'bg-card hover:border-primary/50',
               )}
             >
-              {e || t('mediaPage.all')}
+              {e ? eventLabel(e) : t('mediaPage.all')}
             </button>
           ))}
         </div>
@@ -87,12 +95,14 @@ export default function MediaPage() {
               <button
                 type="button"
                 onClick={() => setOpen(i)}
-                aria-label={t('mediaPage.open', { title: p.title })}
+                aria-label={t('mediaPage.open', {
+                  title: localized(lang, p.title, p.titleTa, p.titleHi),
+                })}
                 className="group block w-full overflow-hidden rounded-2xl border focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
               >
                 <img
                   src={p.url!}
-                  alt={p.title}
+                  alt={localized(lang, p.title, p.titleTa, p.titleHi)}
                   loading="lazy"
                   className="w-full transition duration-500 group-hover:scale-105"
                 />

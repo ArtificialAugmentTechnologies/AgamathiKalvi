@@ -10,7 +10,7 @@ import { PageHeader } from '@/components/common/PageHeader';
 import { Button } from '@/components/ui/button';
 import { useBlogPost } from '@/features/content/api';
 import { usePageMeta } from '@/hooks/usePageMeta';
-import { formatDate, localized } from '@/lib/format';
+import { formatDate, localized, translated } from '@/lib/format';
 
 export default function BlogPostPage() {
   const { slug = '' } = useParams();
@@ -55,7 +55,7 @@ export default function BlogPostPage() {
     }
   };
   // The seeded body repeats the title as a heading; drop it since the page header shows it.
-  const body = post.body.replace(/^##?\s.*\n+/, '');
+  const body = translated(lang, post.translations, 'body', post.body).replace(/^##?\s.*\n+/, '');
 
   return (
     <>
@@ -67,7 +67,7 @@ export default function BlogPostPage() {
             : t('blogPage.eyebrow')
         }
         title={title}
-        description={post.excerpt}
+        description={translated(lang, post.translations, 'excerpt', post.excerpt)}
       >
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted-foreground">
           {post.publishedAt && (

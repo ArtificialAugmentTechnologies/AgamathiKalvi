@@ -9,6 +9,13 @@ import bcrypt from 'bcryptjs';
 import { careers, scholarships, streams } from './seed/careers.js';
 import { quizQuestions } from './seed/quiz.js';
 import { upcomingSlots } from './seed/slots.js';
+import {
+  blogTranslations,
+  careerTranslations,
+  mediaEventTranslations,
+  scholarshipTranslations,
+  teamBioTranslations,
+} from './seed/translations.js';
 import { branches, colleges, sampleCutoff, sampleYears } from './seed/colleges.js';
 import {
   blogCategory,
@@ -223,7 +230,88 @@ async function seedSampleColleges() {
   console.log(`  ✓ ${colleges.length} sample colleges, ${cutoffRows} sample cutoff rows`);
 }
 
+/**
+ * Copies the Tamil and Hindi versions into existing rows. Only the translation columns (and the
+ * localized contact fields) are written, so English text edited in the admin is never overwritten.
+ */
+async function syncTranslations() {
+  let rows = 0;
+  for (const [slug, translations] of Object.entries(careerTranslations)) {
+    rows += (await prisma.career.updateMany({ where: { slug }, data: { translations } })).count;
+  }
+  for (const [slug, translations] of Object.entries(scholarshipTranslations)) {
+    rows += (await prisma.scholarship.updateMany({ where: { slug }, data: { translations } }))
+      .count;
+  }
+  for (const [slug, { ta, hi }] of Object.entries(blogTranslations)) {
+    rows += (
+      await prisma.blogPost.updateMany({
+        where: { slug },
+        data: {
+          titleTa: ta.title,
+          titleHi: hi.title,
+          translations: {
+            ta: { excerpt: ta.excerpt, body: ta.body },
+            hi: { excerpt: hi.excerpt, body: hi.body },
+          },
+        },
+      })
+    ).count;
+  }
+  for (const [name, { ta, hi }] of Object.entries(teamBioTranslations)) {
+    rows += (
+      await prisma.teamMember.updateMany({
+        where: { name },
+        data: { translations: { ta: { bio: ta }, hi: { bio: hi } } },
+      })
+    ).count;
+  }
+  for (const [event, { ta, hi }] of Object.entries(mediaEventTranslations)) {
+    const items = await prisma.mediaItem.findMany({ where: { event }, orderBy: { order: 'asc' } });
+    for (const [i, item] of items.entries()) {
+      // Titles follow the seed's "<event> (n)" pattern.
+      await prisma.mediaItem.update({
+        where: { id: item.id },
+        data: {
+          titleTa: `${ta} (${i + 1})`,
+          titleHi: `${hi} (${i + 1})`,
+          translations: { ta: { event: ta }, hi: { event: hi } },
+        },
+      });
+      rows++;
+    }
+  }
+
+  // Localized address and hours, merged into the stored contact setting.
+  const contactSeed = siteSettings.contact as Record<string, unknown>;
+  const contact = await prisma.siteSetting.findUnique({ where: { key: 'contact' } });
+  if (contact) {
+    const value = contact.value as Record<string, unknown>;
+    await prisma.siteSetting.update({
+      where: { key: 'contact' },
+      data: {
+        value: {
+          ...value,
+          addressLinesTa: contactSeed.addressLinesTa,
+          addressLinesHi: contactSeed.addressLinesHi,
+          hoursTa: contactSeed.hoursTa,
+          hoursHi: contactSeed.hoursHi,
+          // Only fill the pincode when none has been set yet.
+          pincode: value.pincode ?? contactSeed.pincode,
+        } as Prisma.InputJsonValue,
+      },
+    });
+  }
+  console.log(`  ✓ Tamil & Hindi translations on ${rows} rows`);
+}
+
 async function main() {
+  // `npm run db:translations`: refresh only the Tamil/Hindi columns, leaving every other table alone.
+  if (process.argv.includes('--translations-only')) {
+    console.log('Syncing translations…');
+    await syncTranslations();
+    return;
+  }
   console.log('Seeding Agamathi database…');
   await seedAdmin();
   await seedSettings();
@@ -232,6 +320,7 @@ async function main() {
   await seedQuiz();
   await seedSlots();
   await seedSampleColleges();
+  await syncTranslations();
   console.log('Done.');
 }
 

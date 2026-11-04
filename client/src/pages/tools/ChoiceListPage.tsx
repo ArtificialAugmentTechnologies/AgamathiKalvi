@@ -12,6 +12,7 @@ import {
 import { useEffect, useState, type DragEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from '@/i18n';
+import { districtName } from '@/config/tamil-nadu';
 import { PageHeader } from '@/components/common/PageHeader';
 import { Button } from '@/components/ui/button';
 import { Select } from '@/components/ui/form-controls';
@@ -106,7 +107,7 @@ export default function ChoiceListPage() {
                     <p className="truncate text-xs text-muted-foreground">
                       {o.branch.code} ·{' '}
                       {localized(lang, o.branch.name, o.branch.nameTa, o.branch.nameHi)} ·{' '}
-                      {o.college.district}
+                      {districtName(o.college.district, lang)}
                     </p>
                   </div>
                   <Button
@@ -245,7 +246,9 @@ export default function ChoiceListPage() {
                       <td className="border border-black/30 p-2">
                         {c.branch.code} — {c.branch.name}
                       </td>
-                      <td className="border border-black/30 p-2">{c.college.district}</td>
+                      <td className="border border-black/30 p-2">
+                        {districtName(c.college.district, lang)}
+                      </td>
                     </tr>
                   ))}
                 </tbody>

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useLanguage } from '@/i18n';
 import { Link } from 'react-router-dom';
 import { TiltCard } from '@/components/common/TiltCard';
-import { localized } from '@/lib/format';
+import { localized, translated } from '@/lib/format';
 import type { BlogCard as BlogCardData } from '@/types/content';
 
 /** Article card used on the home page and the blog list. */
@@ -51,7 +51,9 @@ export function BlogCard({ post }: { post: BlogCardData }) {
               {localized(lang, post.title, post.titleTa, post.titleHi)}
             </Link>
           </h3>
-          <p className="mt-2 line-clamp-3 flex-1 text-sm text-muted-foreground">{post.excerpt}</p>
+          <p className="mt-2 line-clamp-3 flex-1 text-sm text-muted-foreground">
+            {translated(lang, post.translations, 'excerpt', post.excerpt)}
+          </p>
           <div className="relative z-10 mt-5 flex items-center justify-between">
             <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
               {t('home.blog.readMore')}

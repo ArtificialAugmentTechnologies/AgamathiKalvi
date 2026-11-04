@@ -1,4 +1,4 @@
-import { Search, X } from 'lucide-react';
+import { ChevronDown, Search, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from '@/i18n';
@@ -8,12 +8,19 @@ import { PageHeader } from '@/components/common/PageHeader';
 import { Reveal } from '@/components/common/Reveal';
 import { Button } from '@/components/ui/button';
 import { CareerCard } from '@/features/careers/CareerCard';
+import { CareerFlow } from '@/features/careers/CareerFlow';
+import { ENGINEERING_GROUPS } from '@/config/guide';
+import { ENGINEERING_COURSES, EngineeringCourseCard } from '@/features/careers/EngineeringCourses';
 import { useCareers, useStreams } from '@/features/content/api';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { localized } from '@/lib/format';
 import { cn } from '@/lib/utils';
 
-const ENTRIES = ['', 'after10', 'after12'] as const;
+// "engineering" lists only the engineering branches (from config). They are After-12th science
+// courses, so they also join the careers from the API under Any class / After 12th and All streams / Science.
+const ENTRIES = ['', 'after10', 'after12', 'engineering'] as const;
+const ENG_PREFIX = 'eng-';
+const PAGE_SIZE = 10;
 
 const chip = (active: boolean) =>
   cn(
@@ -53,13 +60,50 @@ export default function CareersPage() {
   useEffect(() => update('q', debounced), [debounced]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const { data: streams = [] } = useStreams();
-  const { data: careers = [], isPending, isFetching } = useCareers({ stream, entry, q: debounced });
+  const engineering = entry === 'engineering';
+  // An engineering group chip ("eng-computer"…) is a stream that only holds engineering branches.
+  const engGroup = stream.startsWith(ENG_PREFIX) ? stream.slice(ENG_PREFIX.length) : '';
+  const onlyCourses = engineering || Boolean(engGroup);
+  const {
+    data: careers = [],
+    isPending,
+    isFetching,
+  } = useCareers({
+    stream: engGroup ? '' : stream,
+    entry: engineering ? '' : entry,
+    q: debounced,
+  });
   const filtered = Boolean(stream || entry || debounced);
+  const q = debounced.toLowerCase();
+  const showCourses =
+    entry !== 'after10' &&
+    (onlyCourses ||
+      ((entry === '' || entry === 'after12') && (stream === '' || stream === 'science')));
+  const courses = showCourses
+    ? ENGINEERING_COURSES.filter(
+        (c) =>
+          (!engGroup || c.group === engGroup) &&
+          (!q ||
+            t(`engineeringCourses.courses.${c.key}`).toLowerCase().includes(q) ||
+            t(`engineeringCourses.about.${c.key}`).toLowerCase().includes(q)),
+      )
+    : [];
+  const shownCareers = onlyCourses ? [] : careers;
+  const resultCount = shownCareers.length + courses.length;
+
+  // First PAGE_SIZE cards, then "Show more" reveals the rest; any filter change starts over.
+  const [showAll, setShowAll] = useState(false);
+  useEffect(() => setShowAll(false), [stream, entry, debounced]);
+  const cards = [
+    ...shownCareers.map((c) => ({ id: c.slug, node: <CareerCard career={c} /> })),
+    ...courses.map((c) => ({ id: c.key, node: <EngineeringCourseCard course={c} /> })),
+  ];
+  const visible = showAll ? cards : cards.slice(0, PAGE_SIZE);
 
   return (
     <>
       <PageHeader
-        art="careers"
+        aside={<CareerFlow />}
         eyebrow={t('careersHub.eyebrow')}
         title={t('careersHub.title')}
         description={t('careersHub.subtitle')}
@@ -83,7 +127,7 @@ export default function CareersPage() {
       <section className="container-page pb-20">
         <div className="flex flex-col gap-3">
           <div
-            className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none]"
+            className="flex flex-wrap gap-2"
             role="group"
             aria-label={t('careersHub.allStreams')}
           >
@@ -95,15 +139,28 @@ export default function CareersPage() {
             >
               {t('careersHub.allStreams')}
             </button>
-            {streams.map((s) => (
+            {/* With "Engineering courses" picked, only the engineering groups make sense. */}
+            {!engineering &&
+              streams.map((s) => (
+                <button
+                  key={s.slug}
+                  type="button"
+                  className={chip(stream === s.slug)}
+                  aria-pressed={stream === s.slug}
+                  onClick={() => update('stream', s.slug)}
+                >
+                  {localized(lang, s.name, s.nameTa, s.nameHi)}
+                </button>
+              ))}
+            {ENGINEERING_GROUPS.map((g) => (
               <button
-                key={s.slug}
+                key={g.key}
                 type="button"
-                className={chip(stream === s.slug)}
-                aria-pressed={stream === s.slug}
-                onClick={() => update('stream', s.slug)}
+                className={chip(engGroup === g.key)}
+                aria-pressed={engGroup === g.key}
+                onClick={() => update('stream', `${ENG_PREFIX}${g.key}`)}
               >
-                {localized(lang, s.name, s.nameTa, s.nameHi)}
+                {t(`engineeringCourses.groups.${g.key}`)}
               </button>
             ))}
           </div>
@@ -124,7 +181,9 @@ export default function CareersPage() {
               </button>
             ))}
             <p className="ml-auto text-sm text-muted-foreground" aria-live="polite">
-              {t('careersHub.count', { count: careers.length })}
+              {onlyCourses
+                ? t('engineeringCourses.count', { count: courses.length })
+                : t('careersHub.count', { count: resultCount })}
             </p>
           </div>
         </div>
@@ -135,18 +194,27 @@ export default function CareersPage() {
             isFetching && !isPending && 'opacity-60',
           )}
         >
-          {isPending &&
+          {!onlyCourses &&
+            isPending &&
             Array.from({ length: 6 }, (_, i) => (
               <li key={i} className="h-56 animate-pulse rounded-3xl border bg-card" aria-hidden />
             ))}
-          {careers.map((c, i) => (
-            <Reveal as="li" key={c.slug} delay={Math.min(i, 6) * 0.04}>
-              <CareerCard career={c} />
+          {visible.map((card, i) => (
+            <Reveal as="li" key={card.id} delay={Math.min(i % PAGE_SIZE, 6) * 0.04}>
+              {card.node}
             </Reveal>
           ))}
         </ul>
 
-        {!isPending && careers.length === 0 && (
+        {!showAll && cards.length > PAGE_SIZE && (
+          <div className="mt-8 flex justify-center">
+            <Button size="lg" variant="outline" onClick={() => setShowAll(true)}>
+              <ChevronDown /> {t('careersHub.showMore', { count: cards.length - PAGE_SIZE })}
+            </Button>
+          </div>
+        )}
+
+        {(onlyCourses || !isPending) && resultCount === 0 && (
           <div className="mt-8 rounded-3xl border border-dashed p-10 text-center">
             <p className="text-muted-foreground">{t('careersHub.empty')}</p>
             {filtered && (

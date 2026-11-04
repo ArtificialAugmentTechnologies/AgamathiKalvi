@@ -23,6 +23,7 @@ const profileSchema = z.object({
   community: z.enum(['OC', 'BC', 'BCM', 'MBC', 'SC', 'SCA', 'ST']).nullable().optional(),
   marks: z.object({ maths: mark, physics: mark, chemistry: mark }).partial().nullable().optional(),
   interests: z.array(z.string().trim().max(40)).max(10).nullable().optional(),
+  cutoff: z.coerce.number().min(0).max(200).nullable().optional(),
 });
 
 meRouter.get('/profile', async (req, res) => {
@@ -52,6 +53,27 @@ meRouter.put('/profile', async (req, res) => {
     }),
   ]);
   res.json({ user, profile });
+});
+
+/** Counselling requests saved against this account (newest first). Staff notes are never sent. */
+meRouter.get('/counselling', async (req, res) => {
+  res.json(
+    await prisma.lead.findMany({
+      where: { userId: req.user!.id, type: 'counselling' },
+      orderBy: { createdAt: 'desc' },
+      take: 10,
+      select: {
+        id: true,
+        status: true,
+        classLevel: true,
+        district: true,
+        message: true,
+        preferredTime: true,
+        meta: true,
+        createdAt: true,
+      },
+    }),
+  );
 });
 
 // ── Saved tool results ──

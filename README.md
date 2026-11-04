@@ -56,6 +56,7 @@ The seed creates an admin login from `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD
 | `npm run db:deploy`                     | Apply pending migrations to the database (no prompts)          |
 | `npm run db:migrate -- --name <change>` | Create and apply a new migration after editing `schema.prisma` |
 | `npm run db:seed`                       | Re-run the seed (safe to repeat, see below)                    |
+| `npm run db:translations -w server`     | Refresh only the Tamil and Hindi content translations          |
 | `npm run db:reset`                      | Drop all data, re-apply migrations and re-seed                 |
 | `npm run db:studio`                     | Open Prisma Studio to browse the data                          |
 

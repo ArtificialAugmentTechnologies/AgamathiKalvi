@@ -14,5 +14,5 @@ leadsRouter.post('/', formLimiter, async (req, res) => {
     return;
   }
 
-  res.status(201).json(await createLead(input));
+  res.status(201).json(await createLead(input, req.user?.id));
 });

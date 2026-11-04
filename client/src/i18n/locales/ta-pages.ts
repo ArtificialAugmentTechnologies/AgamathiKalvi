@@ -67,6 +67,20 @@ export const taPages: DeepString<typeof enPages> = {
   },
 
   careersHub: {
+    flow: {
+      label: 'தொழில் பாதை எப்படி அமைகிறது',
+      start: 'தொடக்கம்',
+      stream: '+2 பிரிவு',
+      degree: 'பட்டப்படிப்பு',
+      career: 'தொழில்',
+      class10: '10-ஆம் வகுப்பு',
+      science: 'அறிவியல்',
+      commerce: 'வணிகவியல்',
+      arts: 'கலை',
+      engineerDoctor: 'பொறியாளர் · மருத்துவர்',
+      accountant: 'கணக்காளர்',
+      lawyerDesigner: 'வழக்கறிஞர் · வடிவமைப்பாளர்',
+    },
     eyebrow: 'தொழில் வழிகாட்டுதல்',
     title: 'உங்களுக்கு ஏற்ற தொழில்களை ஆராயுங்கள்',
     subtitle:
@@ -77,8 +91,10 @@ export const taPages: DeepString<typeof enPages> = {
       all: 'எந்த வகுப்பும்',
       after10: '10ஆம் வகுப்புக்குப் பின்',
       after12: '12ஆம் வகுப்புக்குப் பின்',
+      engineering: 'பொறியியல் படிப்புகள்',
     },
     count: '{{count}} தொழில்கள்',
+    showMore: 'மேலும் காட்டு (இன்னும் {{count}})',
     empty: 'உங்கள் தேர்வுக்கு ஏற்ற தொழில்கள் இல்லை.',
     reset: 'வடிகட்டிகளை அழி',
     salary: 'தொடக்கச் சம்பளம்',

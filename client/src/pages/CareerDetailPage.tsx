@@ -19,7 +19,7 @@ import { Button } from '@/components/ui/button';
 import { interestForCluster } from '@/features/careers/careers';
 import { useCareer } from '@/features/content/api';
 import { usePageMeta } from '@/hooks/usePageMeta';
-import { formatInrShort, localized } from '@/lib/format';
+import { formatInrShort, localized, translated } from '@/lib/format';
 
 export default function CareerDetailPage() {
   const { slug = '' } = useParams();
@@ -57,7 +57,7 @@ export default function CareerDetailPage() {
         art="careerDetail"
         eyebrow={`${localized(lang, career.stream.name, career.stream.nameTa, career.stream.nameHi)} · ${t(`careersHub.entry.${career.entry}`)}`}
         title={title}
-        description={career.summary}
+        description={translated(lang, career.translations, 'summary', career.summary)}
       >
         <Button variant="outline" asChild>
           <Link to="/careers">
@@ -69,13 +69,13 @@ export default function CareerDetailPage() {
       <section className="container-page grid grid-cols-1 gap-4 pb-20 lg:grid-cols-3">
         <div className="space-y-4 lg:col-span-2">
           <Block icon={<BookOpenCheck />} title={t('careerDetail.overview')}>
-            <p>{career.overview}</p>
+            <p>{translated(lang, career.translations, 'overview', career.overview)}</p>
           </Block>
           <Block icon={<GraduationCap />} title={t('careerDetail.eligibility')}>
-            <p>{career.eligibility}</p>
+            <p>{translated(lang, career.translations, 'eligibility', career.eligibility)}</p>
           </Block>
           <Block icon={<TrendingUp />} title={t('careerDetail.futureScope')}>
-            <p>{career.futureScope}</p>
+            <p>{translated(lang, career.translations, 'futureScope', career.futureScope)}</p>
           </Block>
           {career.scholarshipNote && (
             <Block icon={<HandCoins />} title={t('careerDetail.scholarships')}>

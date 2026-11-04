@@ -10,7 +10,7 @@ import { Reveal } from '@/components/common/Reveal';
 import { Sparkline } from '@/components/common/Sparkline';
 import { Button } from '@/components/ui/button';
 import { Field, Input } from '@/components/ui/form-controls';
-import { TN_DISTRICTS } from '@/config/tamil-nadu';
+import { districtName, TN_DISTRICTS } from '@/config/tamil-nadu';
 import { SaveResultButton } from '@/features/auth/SaveResultButton';
 import { useBranches, usePrediction, type PredictParams } from '@/features/tools/api';
 import { choiceList, useChoiceList } from '@/features/tools/choiceList';
@@ -144,7 +144,7 @@ export default function PredictorPage() {
               className="mt-3 max-h-56 overflow-y-auto pr-1"
               label={t('predictor.districts')}
               anyLabel={t('predictor.any')}
-              options={TN_DISTRICTS.map((d) => ({ value: d, label: d }))}
+              options={TN_DISTRICTS.map((d) => ({ value: d, label: districtName(d, lang) }))}
               value={districts}
               onChange={setDistricts}
             />
