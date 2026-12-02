@@ -12,7 +12,7 @@ const WRAP = 'h-auto min-h-11 py-2 text-center whitespace-normal';
 
 /** The CTA labels carry a "\n": two short lines keep the buttons narrow in the navbar. */
 const TWO_LINE =
-  'h-11 rounded-2xl px-3 py-1 text-center text-[13px] leading-tight whitespace-pre-line';
+  'h-11 rounded-2xl px-3 py-1 text-center text-[11px] leading-tight whitespace-pre-line';
 
 /** Navbar (desktop): "Get Free Career Guidance", shown to signed-out visitors right after the links. */
 export function FreeGuidanceButton() {
@@ -49,7 +49,7 @@ export function AccountButtons() {
         title={t('account.dashboard')}
       >
         <span
-          className="grid size-8 place-items-center rounded-full bg-gradient-to-br from-primary to-[#f2b48f] text-primary-foreground"
+          className="grid size-8 place-items-center rounded-full bg-gradient-to-br from-primary to-primary-2 text-primary-foreground"
           aria-hidden
         >
           {user.name.charAt(0).toUpperCase()}

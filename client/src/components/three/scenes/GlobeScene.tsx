@@ -79,7 +79,7 @@ export default function GlobeScene({ quality, reducedMotion }: SceneProps) {
   return (
     <>
       <ambientLight intensity={0.6} />
-      <directionalLight position={[4, 3, 5]} intensity={1.8} color="#fff1e6" />
+      <directionalLight position={[4, 3, 5]} intensity={1.8} color="#ffffff" />
       <directionalLight position={[-5, -2, -3]} intensity={1} color={PALETTE.sky} />
 
       {/* Kept smaller than the canvas so the halo never shows a hard square edge. */}
@@ -90,8 +90,8 @@ export default function GlobeScene({ quality, reducedMotion }: SceneProps) {
           <mesh>
             <sphereGeometry args={[RADIUS, 64, 64]} />
             <meshStandardMaterial
-              color="#0f2247"
-              emissive="#0b1d45"
+              color="#2a0f5c"
+              emissive="#1c0650"
               emissiveIntensity={0.55}
               roughness={0.6}
               metalness={0.2}

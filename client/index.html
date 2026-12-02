@@ -1,21 +1,21 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#0a1222" />
+    <meta name="theme-color" content="#16043e" />
     <title>Agamathikalvi — Tamil Nadu's No.1 Educational Helpline</title>
     <meta
       name="description"
       content="Career guidance and college admission counselling for Class 10, 11 and 12 students in Tamil Nadu."
     />
     <script>
-      // Apply the saved theme before first paint to avoid a flash. Dark is the default.
+      // Apply the saved theme before first paint to avoid a flash. Light is the default.
       (function () {
         try {
           var t = localStorage.getItem('agamathi-theme');
-          if (t === 'light') document.documentElement.classList.remove('dark');
+          if (t === 'dark') document.documentElement.classList.add('dark');
           var l = localStorage.getItem('agamathi-lang');
           if (l === 'ta') document.documentElement.lang = 'ta';
         } catch (e) {}

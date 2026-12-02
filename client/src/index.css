@@ -1,75 +1,152 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 
+/* LEMON MILK is licensed, so its files are not in git: see public/fonts/README.md. */
+@font-face {
+  font-family: 'LEMON MILK';
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+  src:
+    local('LEMONMILK-Light'),
+    url('/fonts/LEMONMILK-Light.otf') format('opentype');
+}
+@font-face {
+  font-family: 'LEMON MILK';
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+  src:
+    local('LEMONMILK-LightItalic'),
+    url('/fonts/LEMONMILK-LightItalic.otf') format('opentype');
+}
+@font-face {
+  font-family: 'LEMON MILK';
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src:
+    local('LEMONMILK-Regular'),
+    url('/fonts/LEMONMILK-Regular.otf') format('opentype');
+}
+@font-face {
+  font-family: 'LEMON MILK';
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  src:
+    local('LEMONMILK-RegularItalic'),
+    url('/fonts/LEMONMILK-RegularItalic.otf') format('opentype');
+}
+@font-face {
+  font-family: 'LEMON MILK';
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src:
+    local('LEMONMILK-Medium'),
+    url('/fonts/LEMONMILK-Medium.otf') format('opentype');
+}
+@font-face {
+  font-family: 'LEMON MILK';
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+  src:
+    local('LEMONMILK-MediumItalic'),
+    url('/fonts/LEMONMILK-MediumItalic.otf') format('opentype');
+}
+@font-face {
+  font-family: 'LEMON MILK';
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src:
+    local('LEMONMILK-Bold'),
+    url('/fonts/LEMONMILK-Bold.otf') format('opentype');
+}
+@font-face {
+  font-family: 'LEMON MILK';
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+  src:
+    local('LEMONMILK-BoldItalic'),
+    url('/fonts/LEMONMILK-BoldItalic.otf') format('opentype');
+}
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * Design tokens.
- * Dark (default): deep navy-blue surfaces, ivory text, warm clay accent, soft blue glow.
- * Light: warm ivory paper, near-black ink, deeper clay for AA contrast.
- * The logo yellow is reserved for small brand highlights.
+ * Design tokens, sampled from the Agamathi brand artwork.
+ * Deep indigo-purple bands, golden-yellow calls to action, violet glow, lilac-white pages.
+ * The header and hero bands carry `.dark`, so they stay purple in the light theme too.
  */
 :root {
-  --background: #faf9f5;
-  --foreground: #1f1e1d;
+  --background: #f7f8fd;
+  --foreground: #1c1038;
   --card: #ffffff;
-  --card-foreground: #1f1e1d;
+  --card-foreground: #1c1038;
   --popover: #ffffff;
-  --popover-foreground: #1f1e1d;
-  --primary: #b5532f;
+  --popover-foreground: #1c1038;
+  --primary: #5c049c;
+  --primary-2: #863ad5;
   --primary-foreground: #ffffff;
-  --secondary: #ecebe4;
-  --secondary-foreground: #1f1e1d;
-  --muted: #f0eee6;
-  --muted-foreground: #5e5d59;
-  --accent: #f3e6dc;
-  --accent-foreground: #1f1e1d;
+  --secondary: #ebe6f8;
+  --secondary-foreground: #1c1038;
+  --muted: #f1eeff;
+  --muted-foreground: #574a75;
+  --accent: #eee6fd;
+  --accent-foreground: #1c1038;
   --destructive: #c62828;
-  --border: #e3e0d6;
-  --input: #d9d5c9;
-  --ring: #b5532f;
+  --border: #e0d9f0;
+  --input: #d3cbe8;
+  --ring: #863ad5;
 
-  --sky: #1d4ed8;
-  --sky-soft: #dbe6ff;
-  --clay-soft: #f6dfd3;
-  --brand-yellow: #ffd800;
+  --glow: #863ad5;
+  --sky: #7322c4;
+  --sky-soft: #e9ddfb;
+  --clay-soft: #eee6ff;
+  --brand-yellow: #f8c105;
   --success: #15803d;
   --dream: #be123c;
 
   /* Always-dark band used by the footer and feature sections in both themes */
-  --ink: #060b16;
-  --ink-2: #0e172b;
-  --ink-foreground: #f3eee3;
-  --ink-muted: #a3adc2;
-  --ink-border: #22304d;
-  --ink-accent: #e08a68;
+  --ink: #16043e;
+  --ink-2: #230a55;
+  --ink-foreground: #ffffff;
+  --ink-muted: #c9bce6;
+  --ink-border: #41207a;
+  --ink-accent: #f8c105;
 
   --radius: 0.875rem;
 }
 
 .dark {
-  --background: #0a1222;
-  --foreground: #f3eee3;
-  --card: #101a2e;
-  --card-foreground: #f3eee3;
-  --popover: #111c31;
-  --popover-foreground: #f3eee3;
-  --primary: #e08a68;
-  --primary-foreground: #1a0f0a;
-  --secondary: #1a2742;
-  --secondary-foreground: #f3eee3;
-  --muted: #141f36;
-  --muted-foreground: #a3adc2;
-  --accent: #1a2742;
-  --accent-foreground: #f3eee3;
-  --destructive: #f87171;
-  --border: #22304d;
-  --input: #2a3a5c;
-  --ring: #e08a68;
+  --background: #16043e;
+  --foreground: #ffffff;
+  --card: #220a52;
+  --card-foreground: #ffffff;
+  --popover: #220a52;
+  --popover-foreground: #ffffff;
+  --primary: #f8c105;
+  --primary-2: #ffdc4a;
+  --primary-foreground: #16043e;
+  --secondary: #341469;
+  --secondary-foreground: #ffffff;
+  --muted: #2a0f5c;
+  --muted-foreground: #c9bce6;
+  --accent: #371670;
+  --accent-foreground: #ffffff;
+  --destructive: #ff8a8a;
+  --border: #41207a;
+  --input: #50298f;
+  --ring: #f8c105;
 
-  --sky: #6ea8ff;
-  --sky-soft: #15284a;
-  --clay-soft: #3a2420;
+  --glow: #863ad5;
+  --sky: #c39bff;
+  --sky-soft: #3b1580;
+  --clay-soft: #3d1a78;
   --success: #4ade80;
   --dream: #fb7185;
 }
@@ -82,6 +159,7 @@
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
+  --color-primary-2: var(--primary-2);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
@@ -115,13 +193,15 @@
   --radius-xl: calc(var(--radius) + 6px);
   --radius-2xl: calc(var(--radius) + 12px);
 
-  /* Tamil and Devanagari glyphs fall through to Noto automatically (Inter/Source Serif have none). */
+  /* Tamil and Devanagari glyphs fall through to Noto automatically (the Latin fonts have none). */
   --font-sans:
-    'Inter Variable', 'Noto Sans Tamil Variable', 'Noto Sans Devanagari Variable', ui-sans-serif,
-    system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-serif:
-    'Source Serif 4 Variable', 'Noto Serif Tamil Variable', 'Noto Serif Devanagari Variable',
-    ui-serif, Georgia, 'Times New Roman', serif;
+    'Montserrat Variable', 'Noto Sans Tamil Variable', 'Noto Sans Devanagari Variable',
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Headings, menus, buttons and figures. Montserrat stands in until LEMON MILK is installed. */
+  --font-display:
+    'LEMON MILK', 'Montserrat Variable', 'Noto Sans Tamil Variable',
+    'Noto Sans Devanagari Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-display);
 }
 
 @layer base {
@@ -134,13 +214,21 @@
   }
   body {
     @apply bg-background text-foreground font-sans antialiased;
-    font-feature-settings: 'cv11', 'ss01';
     text-rendering: optimizeLegibility;
   }
   h1,
   h2,
   h3 {
-    @apply font-serif tracking-tight text-balance;
+    @apply font-display text-balance uppercase;
+  }
+  h1.font-sans,
+  h2.font-sans,
+  h3.font-sans {
+    text-transform: none;
+  }
+  /* Eyebrow and column labels, and figures, share the display font. */
+  [class~='uppercase'] {
+    font-family: var(--font-display);
   }
   ::selection {
     background: color-mix(in srgb, var(--primary) 35%, transparent);
@@ -174,28 +262,28 @@
   }
 }
 
-/* Soft blue + clay glow used behind hero and feature sections. */
+/* Soft violet glow used behind hero and feature sections. */
 @utility bg-aurora {
   background:
     radial-gradient(
       60% 50% at 15% 10%,
-      color-mix(in srgb, var(--sky) 22%, transparent),
+      color-mix(in srgb, var(--glow) 34%, transparent),
       transparent 70%
     ),
     radial-gradient(
       50% 45% at 85% 20%,
-      color-mix(in srgb, var(--primary) 20%, transparent),
+      color-mix(in srgb, var(--glow) 42%, transparent),
       transparent 70%
     ),
     radial-gradient(
       70% 60% at 50% 100%,
-      color-mix(in srgb, var(--sky) 12%, transparent),
+      color-mix(in srgb, var(--glow) 16%, transparent),
       transparent 70%
     );
 }
 
 @utility text-gradient-clay {
-  background: linear-gradient(100deg, var(--primary), #f2b48f 55%, var(--sky));
+  background: linear-gradient(100deg, var(--primary), var(--primary-2) 55%, var(--sky));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -222,9 +310,9 @@
   background: linear-gradient(
     100deg,
     var(--primary) 0%,
-    #f2b48f 25%,
-    var(--sky) 50%,
-    #f2b48f 75%,
+    var(--primary-2) 25%,
+    #fff0b3 50%,
+    var(--primary-2) 75%,
     var(--primary) 100%
   );
   background-size: 200% auto;

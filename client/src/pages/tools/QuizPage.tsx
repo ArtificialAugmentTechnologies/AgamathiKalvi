@@ -70,7 +70,7 @@ export default function QuizPage() {
         <div className="mx-auto max-w-3xl">
           {!started && (
             <div className="rounded-3xl border bg-card p-8 text-center sm:p-12">
-              <span className="mx-auto grid size-16 place-items-center rounded-2xl bg-gradient-to-br from-primary to-[#f2b48f] text-primary-foreground">
+              <span className="mx-auto grid size-16 place-items-center rounded-2xl bg-gradient-to-br from-primary to-primary-2 text-primary-foreground">
                 <Sparkles className="size-8" aria-hidden />
               </span>
               <p className="mt-5 text-muted-foreground">{t('quiz.duration')}</p>
@@ -173,7 +173,7 @@ function Results({ top, onRetake }: { top: ClusterScore[]; onRetake: () => void 
         particleCount: 140,
         spread: 80,
         origin: { y: 0.55 },
-        colors: ['#e08a68', '#6ea8ff', '#ffd800', '#f3eee3'],
+        colors: ['#f8c105', '#863ad5', '#5c049c', '#ffffff'],
       }),
     );
   }, [reducedMotion]);
@@ -235,7 +235,7 @@ function ClusterCard({ score, rank }: { score: ClusterScore; rank: number }) {
           <p className="mt-1 text-sm text-muted-foreground">{t(`quiz.clusters.${key}.desc`)}</p>
           <div className="mt-3 h-2 overflow-hidden rounded-full bg-muted" aria-hidden>
             <motion.div
-              className="h-full rounded-full bg-gradient-to-r from-primary to-[#f2b48f]"
+              className="h-full rounded-full bg-gradient-to-r from-primary to-primary-2"
               initial={{ width: 0 }}
               animate={{ width: `${score.percent}%` }}
               transition={{ duration: 0.8, delay: 0.2 + 0.15 * rank }}

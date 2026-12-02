@@ -43,7 +43,7 @@ export default function AbroadPage() {
             scene={loadGlobeScene}
             className="absolute inset-0"
             fallback={
-              <div className="absolute inset-[12%] rounded-full bg-[radial-gradient(circle_at_35%_30%,#1d3a78,#0a1222_70%)] shadow-[0_0_120px_-20px] shadow-sky/50" />
+              <div className="absolute inset-[12%] rounded-full bg-[radial-gradient(circle_at_35%_30%,#5c049c,#16043e_70%)] shadow-[0_0_120px_-20px] shadow-sky/50" />
             }
           />
         </div>

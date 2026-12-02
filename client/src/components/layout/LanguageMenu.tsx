@@ -83,7 +83,7 @@ export function LanguageMenu({ className, side = 'bottom' }: LanguageMenuProps) 
           }
         }}
         className={cn(
-          'inline-flex h-9 items-center gap-1.5 rounded-full border bg-muted/60 pr-2.5 pl-3 text-xs font-semibold text-foreground transition-colors hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none',
+          'inline-flex h-9 items-center gap-1.5 rounded-full border bg-muted/60 pr-2.5 pl-3 font-display text-[11px] font-semibold text-foreground uppercase transition-colors hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none',
           open && 'bg-muted',
         )}
       >

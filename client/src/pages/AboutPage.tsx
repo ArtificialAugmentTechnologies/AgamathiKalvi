@@ -117,13 +117,13 @@ export default function AboutPage() {
               ) : (
                 <span
                   aria-hidden
-                  className="mt-8 grid size-28 place-items-center rounded-full bg-gradient-to-br from-ink-accent to-[#f2b48f] font-serif text-5xl font-semibold text-[#1a0f0a]"
+                  className="mt-8 grid size-28 place-items-center rounded-full bg-gradient-to-br from-ink-accent to-[#ffdc4a] font-serif text-5xl font-semibold text-ink"
                 >
                   {founder.name.charAt(0)}
                 </span>
               )}
             </div>
-            <blockquote className="relative space-y-5 font-serif text-lg leading-relaxed sm:text-xl">
+            <blockquote className="relative space-y-5 text-lg leading-relaxed sm:text-xl">
               <Quote className="size-10 text-ink-accent" aria-hidden />
               {translated(lang, founder.translations, 'bio', founder.bio!)
                 .split('\n\n')

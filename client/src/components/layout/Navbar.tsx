@@ -17,10 +17,10 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        'sticky top-0 z-40 transition-[background-color,border-color,backdrop-filter] duration-300',
+        'dark sticky top-0 z-40 text-foreground transition-[background-color,border-color,backdrop-filter] duration-300',
         scrolled
-          ? 'border-b border-border/70 bg-background/75 backdrop-blur-xl'
-          : 'border-b border-transparent bg-transparent',
+          ? 'border-b border-border/70 bg-background/90 backdrop-blur-xl'
+          : 'border-b border-border/50 bg-background',
       )}
     >
       {/* Wider than page content on large screens, so long Tamil/Hindi labels still fit on one line. */}

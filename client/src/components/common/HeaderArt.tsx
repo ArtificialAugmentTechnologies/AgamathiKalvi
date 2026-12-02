@@ -53,13 +53,13 @@ export function HeaderArt({ art, className }: { art: HeaderArtKey; className?: s
       </div>
 
       {/* Inner ring with a slowly spinning conic gradient */}
-      <div className="absolute inset-[24%] rounded-full bg-[conic-gradient(from_0deg,var(--primary),var(--sky),#f2b48f,var(--primary))] p-[2px] opacity-90 motion-safe:animate-[orbit_14s_linear_infinite]">
+      <div className="absolute inset-[24%] rounded-full bg-[conic-gradient(from_0deg,var(--primary),var(--sky),var(--primary-2),var(--primary))] p-[2px] opacity-90 motion-safe:animate-[orbit_14s_linear_infinite]">
         <div className="size-full rounded-full bg-background/85 backdrop-blur" />
       </div>
 
       {/* The orb with the page's main icon, gently bobbing */}
       <div className="absolute inset-[31%] motion-safe:animate-[float_6s_ease-in-out_infinite]">
-        <div className="grid size-full place-items-center rounded-full bg-gradient-to-br from-primary to-[#f2b48f] text-primary-foreground shadow-[0_20px_60px_-15px] shadow-primary/60">
+        <div className="grid size-full place-items-center rounded-full bg-gradient-to-br from-primary to-primary-2 text-primary-foreground shadow-[0_20px_60px_-15px] shadow-primary/60">
           <Icon className="size-[42%]" strokeWidth={1.6} />
         </div>
       </div>

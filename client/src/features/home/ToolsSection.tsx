@@ -3,8 +3,6 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { Reveal } from '@/components/common/Reveal';
 import { TiltCard } from '@/components/common/TiltCard';
-import { ThreeStage } from '@/components/three/ThreeStage';
-import { loadShapesScene } from '@/components/three/scenes';
 import { SectionHeading } from '@/components/common/SectionHeading';
 import { toolLinks } from '@/config/navigation';
 import { cn } from '@/lib/utils';
@@ -25,7 +23,6 @@ export function ToolsSection() {
         aria-hidden
         className="pointer-events-none absolute -bottom-32 left-0 h-96 w-96 rounded-full bg-ink-accent/15 blur-3xl"
       />
-      <ThreeStage scene={loadShapesScene} className="absolute inset-0" />
       <div className="container-page relative">
         <SectionHeading
           id="tools-title"

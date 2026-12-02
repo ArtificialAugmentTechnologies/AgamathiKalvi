@@ -87,7 +87,7 @@ export default function HowItWorksPage() {
   return (
     <>
       {/* Hero: pitch on the left; students with the four ways to explore on the right. */}
-      <section className="relative overflow-hidden">
+      <section className="dark relative overflow-hidden bg-background text-foreground">
         <div aria-hidden className="bg-aurora absolute inset-0" />
         <div aria-hidden className="bg-grid absolute inset-0 opacity-50" />
         <div className="container-page relative grid grid-cols-1 items-center gap-10 py-14 sm:py-16 lg:grid-cols-[1fr_1.05fr] lg:py-20">
@@ -99,7 +99,7 @@ export default function HowItWorksPage() {
             <p className="inline-flex rounded-full border border-primary/30 bg-clay-soft/60 px-3 py-1 text-xs font-semibold tracking-wider text-primary uppercase">
               {t('howPage.servicesEyebrow')}
             </p>
-            <h1 className="mt-5 text-4xl leading-tight font-semibold break-words sm:text-5xl lg:text-6xl">
+            <h1 className="mt-5 text-3xl leading-tight font-semibold break-words sm:text-4xl lg:text-5xl">
               <span className="block">{t('howPage.titleLine1')}</span>
               <span className="block text-primary">{t('howPage.titleLine2')}</span>
             </h1>
@@ -139,7 +139,7 @@ export default function HowItWorksPage() {
             />
             <p
               aria-hidden
-              className="absolute top-2 right-0 -rotate-6 font-serif text-xl leading-tight italic sm:right-4 sm:text-2xl"
+              className="absolute top-0 right-0 -rotate-6 font-display text-sm leading-tight italic sm:text-base"
             >
               {t('howPage.dreams')}
               <br />

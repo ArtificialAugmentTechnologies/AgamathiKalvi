@@ -29,7 +29,12 @@ export function PageHeader({
   const lang = useLanguage();
 
   return (
-    <section className={cn('relative overflow-hidden', className)}>
+    <section
+      className={cn(
+        'dark relative mb-10 overflow-hidden bg-background text-foreground sm:mb-14',
+        className,
+      )}
+    >
       <div aria-hidden className="bg-aurora absolute inset-0" />
       <div aria-hidden className="bg-grid absolute inset-0 opacity-60" />
       <div
@@ -51,7 +56,7 @@ export function PageHeader({
               'max-w-3xl font-semibold break-words',
               lang === 'ta'
                 ? 'text-[1.7rem] sm:text-4xl lg:text-5xl'
-                : 'text-4xl sm:text-5xl lg:text-6xl',
+                : 'text-3xl sm:text-4xl lg:text-5xl',
             )}
           >
             {title}

@@ -36,9 +36,9 @@ export function EntrepreneurSupport({ className = 'mt-20' }: { className?: strin
       <Reveal className="mx-auto max-w-4xl">
         <TiltCard max={12} radius="rounded-[2rem]">
           {/* Animated gradient rim around the box. */}
-          <div className="relative h-full rounded-[2rem] bg-[conic-gradient(from_var(--angle,0deg),#f2994a,#ffd34e,#7ee0d0,#f2994a)] p-0.5 shadow-2xl shadow-black/25 [transform-style:preserve-3d] motion-safe:animate-[spin-border_8s_linear_infinite]">
+          <div className="relative h-full rounded-[2rem] bg-[conic-gradient(from_var(--angle,0deg),#863ad5,#f8c105,#c39bff,#863ad5)] p-0.5 shadow-2xl shadow-black/25 [transform-style:preserve-3d] motion-safe:animate-[spin-border_8s_linear_infinite]">
             {/* No overflow-hidden here: it would flatten the translateZ layers. Decorations clip in their own layer. */}
-            <div className="relative rounded-[calc(2rem-2px)] bg-gradient-to-br from-[#1b2b52] via-ink to-[#3a2420] px-6 py-12 text-center text-ink-foreground [transform-style:preserve-3d] sm:px-14 sm:py-16">
+            <div className="relative rounded-[calc(2rem-2px)] bg-gradient-to-br from-[#230649] via-ink to-[#5c049c] px-6 py-12 text-center text-ink-foreground [transform-style:preserve-3d] sm:px-14 sm:py-16">
               <div
                 aria-hidden
                 className="absolute inset-0 overflow-hidden rounded-[calc(2rem-2px)]"
@@ -47,7 +47,7 @@ export function EntrepreneurSupport({ className = 'mt-20' }: { className?: strin
                 <div className="absolute -top-24 left-1/2 size-72 -translate-x-1/2 rounded-full bg-brand-yellow/20 blur-3xl" />
               </div>
               <div aria-hidden className="relative mx-auto mb-6 w-fit [transform:translateZ(70px)]">
-                <span className="grid size-16 place-items-center rounded-2xl bg-gradient-to-br from-primary to-brand-yellow text-[#1a0f0a] shadow-xl shadow-primary/30 motion-safe:animate-[float_6s_ease-in-out_infinite]">
+                <span className="grid size-16 place-items-center rounded-2xl bg-gradient-to-br from-[#ffdc4a] to-brand-yellow text-ink shadow-xl shadow-primary/30 motion-safe:animate-[float_6s_ease-in-out_infinite]">
                   <Rocket className="size-8" />
                 </span>
               </div>

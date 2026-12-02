@@ -3,7 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useState, type React
 export type Theme = 'dark' | 'light';
 
 const STORAGE_KEY = 'agamathi-theme';
-const THEME_COLORS: Record<Theme, string> = { dark: '#0a1222', light: '#faf9f5' };
+const THEME_COLORS: Record<Theme, string> = { dark: '#16043e', light: '#16043e' };
 
 type ThemeContextValue = { theme: Theme; setTheme: (t: Theme) => void; toggleTheme: () => void };
 
@@ -11,9 +11,9 @@ const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 function readStoredTheme(): Theme {
   try {
-    return localStorage.getItem(STORAGE_KEY) === 'light' ? 'light' : 'dark';
+    return localStorage.getItem(STORAGE_KEY) === 'dark' ? 'dark' : 'light';
   } catch {
-    return 'dark';
+    return 'light';
   }
 }
 

@@ -153,7 +153,7 @@ export default function CutoffCalculatorPage() {
                   <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-muted">
                     <div
                       className={cn(
-                        'h-full rounded-full bg-gradient-to-r from-primary to-[#f2b48f] transition-[width] duration-500',
+                        'h-full rounded-full bg-gradient-to-r from-primary to-primary-2 transition-[width] duration-500',
                       )}
                       style={{ width: `${(p.value / p.max) * 100}%` }}
                     />

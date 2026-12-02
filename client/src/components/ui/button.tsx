@@ -4,7 +4,7 @@ import { forwardRef, type ButtonHTMLAttributes } from 'react';
 import { cn } from '@/lib/utils';
 
 export const buttonVariants = cva(
-  'inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium transition-[color,background-color,box-shadow,transform] duration-200 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*="size-"])]:size-4',
+  'inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full font-display font-semibold uppercase transition-[color,background-color,box-shadow,transform] duration-200 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*="size-"])]:size-4',
   {
     variants: {
       variant: {
@@ -19,9 +19,9 @@ export const buttonVariants = cva(
         ink: 'bg-ink-foreground text-ink hover:bg-ink-foreground/90',
       },
       size: {
-        sm: 'h-9 px-4 text-sm',
-        default: 'h-11 px-5 text-sm',
-        lg: 'h-12 px-7 text-base',
+        sm: 'h-9 px-4 text-xs',
+        default: 'h-11 px-5 text-xs',
+        lg: 'h-12 px-6 text-[13px]',
         icon: 'size-10',
         'icon-sm': 'size-9',
       },

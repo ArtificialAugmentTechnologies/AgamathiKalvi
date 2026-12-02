@@ -14,3 +14,7 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 legacy-assets/
+# Licensed font files (see client/public/fonts/README.md)
+client/public/fonts/*.otf
+client/public/fonts/*.ttf
+client/public/fonts/*.woff2

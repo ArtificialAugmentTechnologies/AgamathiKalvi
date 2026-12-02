@@ -20,11 +20,11 @@ export type SceneModule = { default: ComponentType<SceneProps> };
 export type SceneLoader = () => Promise<SceneModule>;
 
 export const PALETTE = {
-  clay: '#e08a68',
-  clayDeep: '#b5532f',
-  sky: '#6ea8ff',
-  ivory: '#f3eee3',
-  navy: '#13213f',
-  yellow: '#ffd800',
-  violet: '#9d8cff',
+  clay: '#f8c105',
+  clayDeep: '#5c049c',
+  sky: '#a66bff',
+  ivory: '#f7f4ff',
+  navy: '#230a55',
+  yellow: '#f8c105',
+  violet: '#863ad5',
 } as const;

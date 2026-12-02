@@ -23,7 +23,7 @@ export function CallToAction({ title, body, preset }: Props) {
   return (
     <section className="container-page pb-20 sm:pb-28">
       <Reveal>
-        <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#1b2b52] via-ink to-[#3a2420] p-8 text-center text-ink-foreground sm:p-14">
+        <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#230649] via-ink to-[#5c049c] p-8 text-center text-ink-foreground sm:p-14">
           <div aria-hidden className="bg-grid absolute inset-0 opacity-40" />
           <div className="relative">
             <h2 className="mx-auto max-w-2xl text-3xl font-semibold sm:text-5xl">
@@ -36,7 +36,7 @@ export function CallToAction({ title, body, preset }: Props) {
               <Button
                 size="lg"
                 onClick={() => book(preset)}
-                className="bg-ink-accent text-[#1a0f0a] hover:bg-ink-accent/90"
+                className="bg-ink-accent text-ink hover:bg-ink-accent/90"
               >
                 {t('common.bookCounselling')} <ArrowRight />
               </Button>

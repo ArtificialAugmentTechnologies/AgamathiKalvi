@@ -1,242 +1,183 @@
-import { motion } from 'framer-motion';
 import {
   ArrowRight,
+  Award,
   Calculator,
-  ChevronDown,
+  Cog,
   GraduationCap,
-  HeartHandshake,
+  HeartPulse,
+  Briefcase,
+  Globe2,
+  Plane,
+  Ship,
+  TrendingUp,
   Users,
+  type LucideIcon,
 } from 'lucide-react';
-import { useState, type ReactNode } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useLanguage } from '@/i18n';
 import { Link } from 'react-router-dom';
-import { ThreeStage } from '@/components/three/ThreeStage';
-import { loadHeroScene } from '@/components/three/scenes';
 import { Button } from '@/components/ui/button';
-import type { TKey } from '@/config/navigation';
 import { useBookCounselling } from '@/features/booking/useBookCounselling';
+import { useLanguage } from '@/i18n';
 import { cn } from '@/lib/utils';
-import { useTestimonials } from './api';
 import { CutoffCalculatorDialog } from './CutoffCalculatorDialog';
 
 // Long Tamil labels may wrap on phones instead of overflowing the button.
 const heroButtonClass = 'h-auto min-h-12 py-3 whitespace-normal text-center sm:whitespace-nowrap';
-const ease = [0.22, 1, 0.36, 1] as const;
 
-const PATHS: { to: string; label: TKey }[] = [
-  { to: '/careers/computer-science-engineering', label: 'options.interest.engineering' },
-  { to: '/careers/mbbs-doctor', label: 'options.interest.medicine' },
-  { to: '/careers/chartered-accountant', label: 'options.interest.commerce' },
-  { to: '/careers/law', label: 'options.interest.law' },
-  { to: '/careers/design', label: 'home.paths.design' },
-  { to: '/programs/abroad', label: 'options.interest.abroad' },
-];
+const FIELDS = [
+  { key: 'engineering', to: '/careers?entry=engineering', icon: Cog },
+  { key: 'mba', to: '/tools/after-ug-exams', icon: Briefcase },
+  { key: 'marine', to: '/careers?stream=eng-other', icon: Ship },
+  { key: 'aviation', to: '/careers?stream=eng-other', icon: Plane },
+  { key: 'health', to: '/careers/nursing', icon: HeartPulse },
+  { key: 'abroad', to: '/programs/abroad', icon: Globe2 },
+] as const satisfies readonly { key: string; to: string; icon: LucideIcon }[];
 
+const PROMISES = [
+  { key: 'colleges', icon: Award },
+  { key: 'experts', icon: Users },
+  { key: 'placement', icon: TrendingUp },
+] as const;
+
+/** Home hero: brand purple banner with a real college campus and a photo from one of our school sessions. */
 export function HeroSection() {
   const { t } = useTranslation();
   const lang = useLanguage();
   const book = useBookCounselling();
   const [calcOpen, setCalcOpen] = useState(false);
-  const { data: testimonials } = useTestimonials();
-  const avatars = (testimonials ?? []).filter((x) => x.avatarUrl).slice(0, 4);
 
   return (
-    <section className="relative -mt-16 overflow-hidden pt-16 lg:-mt-[4.5rem] lg:pt-[4.5rem]">
-      <div aria-hidden className="bg-aurora absolute inset-0" />
-      <div aria-hidden className="bg-grid absolute inset-0" />
-      {/* 3D cap, book and globe — decorative, mounted after the text has painted. */}
-      <ThreeStage
-        scene={loadHeroScene}
-        delayMs={350}
-        className="absolute inset-x-0 top-0 h-[100svh] max-h-full"
+    <section className="dark relative overflow-hidden bg-background text-foreground">
+      {/* Campus on the right, melting into the purple. */}
+      <img
+        src="/images/colleges/hero-campus.jpg"
+        alt=""
+        className="absolute inset-y-0 right-0 hidden h-full w-[62%] object-cover [mask-image:linear-gradient(to_right,transparent,black_55%)] lg:block"
+      />
+      <div
+        aria-hidden
+        className="absolute inset-0 bg-[linear-gradient(100deg,#16043e_30%,rgb(67_18_120/0.72)_62%,rgb(92_4_156/0.5))]"
+      />
+      <div
+        aria-hidden
+        className="absolute inset-0 bg-[radial-gradient(45%_60%_at_60%_100%,rgb(134_58_213/0.55),transparent)]"
       />
 
-      <div className="container-page relative grid min-h-[calc(100svh-4.5rem)] grid-cols-1 items-center gap-12 pt-12 pb-16 sm:pt-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10 lg:pt-10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease }}
-          className="text-center lg:text-left"
-        >
-          <p className="inline-flex items-center gap-2 rounded-full border bg-card/60 px-4 py-1.5 text-xs font-semibold tracking-wide backdrop-blur sm:text-sm">
-            <span className="relative flex size-2" aria-hidden>
-              <span className="absolute inline-flex size-full rounded-full bg-brand-yellow opacity-75 motion-safe:animate-ping" />
-              <span className="relative inline-flex size-2 rounded-full bg-brand-yellow" />
-            </span>
-            {t('home.eyebrow')}
+      <div className="container-page relative grid grid-cols-1 items-center gap-12 pt-12 pb-24 lg:grid-cols-[1.08fr_0.92fr] lg:gap-8 lg:pt-14 lg:pb-28">
+        <div className="text-center lg:text-left">
+          <p className="inline-flex items-center gap-4 text-lg sm:text-xl">
+            {t('home.hero.trusted')}
+            <span aria-hidden className="h-0.5 w-16 bg-brand-yellow sm:w-24" />
           </p>
-
-          {/* Tamil words are much longer, so the headline scales down. Devanagari needs looser leading for its
-              vowel marks, and only Latin text gets the (synthetic) italic. */}
           <h1
             className={cn(
-              'mt-6 font-semibold break-words',
-              lang === 'ta'
-                ? 'text-[2.1rem] leading-tight sm:text-5xl xl:text-6xl'
-                : lang === 'hi'
-                  ? 'text-5xl leading-tight sm:text-6xl xl:text-7xl'
-                  : 'text-5xl leading-[1.04] sm:text-6xl xl:text-7xl',
+              'mt-3 font-bold break-words',
+              lang === 'en'
+                ? 'text-[2rem] leading-[1.1] italic sm:text-5xl xl:text-[3.4rem]'
+                : 'text-[2rem] leading-tight sm:text-4xl xl:text-5xl',
             )}
           >
-            <span className="block">{t('home.titleLine1')}</span>
-            <span className={cn('text-shimmer-clay block pb-2', lang === 'en' && 'italic')}>
-              {t('home.titleLine2')}
-            </span>
+            <span className="block">{t('home.hero.title1')}</span>
+            <span className="block text-brand-yellow">{t('home.hero.title2')}</span>
           </h1>
-
-          <p className="mx-auto mt-5 max-w-xl text-lg text-muted-foreground sm:text-xl lg:mx-0">
+          <p className="mx-auto mt-4 max-w-xl text-lg text-ink-muted lg:mx-0">
             {t('home.subtitle')}
           </p>
 
-          <div className="mt-9 flex flex-col items-stretch gap-3 sm:flex-row sm:justify-center lg:justify-start">
-            <Button size="lg" onClick={book} className={cn(heroButtonClass, 'cta-glow')}>
-              {t('common.bookCounselling')}
+          <ul className="mt-7 grid grid-cols-3 gap-y-4 sm:flex sm:flex-wrap sm:justify-center sm:divide-x sm:divide-white/25 lg:justify-start">
+            {FIELDS.map(({ key, to, icon: Icon }) => (
+              <li key={key} className="sm:px-4 sm:first:pl-0">
+                <Link
+                  to={to}
+                  className="flex flex-col items-center gap-1.5 rounded-lg text-xs font-semibold transition-colors hover:text-brand-yellow focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+                >
+                  <Icon className="size-7" strokeWidth={1.5} aria-hidden />
+                  {t(`home.hero.fields.${key}`)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          <ul className="mt-6 flex flex-wrap justify-center gap-3 lg:justify-start">
+            {PROMISES.map(({ key, icon: Icon }) => (
+              <li
+                key={key}
+                className="flex items-center gap-2.5 rounded-xl border border-[#863ad5]/70 bg-[#16043e]/50 px-3.5 py-2.5 text-left text-xs leading-snug font-semibold"
+              >
+                <Icon
+                  className="size-6 shrink-0 text-brand-yellow"
+                  strokeWidth={1.75}
+                  aria-hidden
+                />
+                <span className="max-w-28 [:lang(ta)_&]:max-w-40">
+                  {t(`home.hero.promises.${key}`)}
+                </span>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:justify-center lg:justify-start">
+            <Button size="lg" onClick={book} className={heroButtonClass}>
+              {t('home.hero.cta')}
               <ArrowRight />
             </Button>
             <Button
               size="lg"
               variant="outline"
-              onClick={() => setCalcOpen(true)}
-              className={cn(heroButtonClass, 'bg-card/40 backdrop-blur')}
+              asChild
+              className={cn(heroButtonClass, 'border-brand-yellow/70 bg-[#16043e]/40')}
             >
-              <Calculator />
-              {t('common.tryCalculator')}
+              <Link to="/careers">{t('home.hero.explore')}</Link>
             </Button>
           </div>
+          <button
+            type="button"
+            onClick={() => setCalcOpen(true)}
+            className="mt-4 inline-flex items-center gap-2 rounded-lg text-sm font-semibold text-brand-yellow underline-offset-4 hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+          >
+            <Calculator className="size-4" aria-hidden />
+            {t('common.tryCalculator')}
+          </button>
+        </div>
 
-          <div className="mt-8 flex items-center justify-center gap-3 lg:justify-start">
-            {avatars.length > 0 && (
-              <div className="flex -space-x-2.5" aria-hidden>
-                {avatars.map((a) => (
-                  <img
-                    key={a.id}
-                    src={a.avatarUrl!}
-                    alt=""
-                    width={36}
-                    height={36}
-                    loading="lazy"
-                    className="size-9 rounded-full border-2 border-background object-cover"
-                  />
-                ))}
-              </div>
-            )}
-            <p className="text-sm text-muted-foreground">{t('home.studentsGuided')}</p>
+        {/* Photo from a school session, held by the brand's yellow crescent. */}
+        <div className="relative mx-auto w-full max-w-sm sm:max-w-md lg:max-w-[30rem]">
+          <GraduationCap
+            aria-hidden
+            strokeWidth={1}
+            className="absolute -top-4 -left-6 size-16 -rotate-12 text-[#a66bff]"
+          />
+          <svg
+            aria-hidden
+            viewBox="0 0 120 60"
+            className="absolute -top-8 right-0 w-28 text-white"
+            fill="none"
+          >
+            <path
+              d="M4 52C18 60 34 50 30 40S14 34 20 46s34 8 58-18"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeDasharray="4 4"
+            />
+            <path d="M116 6 74 24l12 6 3 13 9-9 12 6z" fill="currentColor" />
+          </svg>
+          {/* No yellow: the classroom is recoloured purple and its edge fades into the banner. */}
+          <div className="relative aspect-square w-full rounded-full mask-[radial-gradient(circle_closest-side,black_82%,transparent)]">
+            <img
+              src="/images/media/5-2.webp"
+              alt={t('home.hero.photoAlt')}
+              width={720}
+              height={720}
+              fetchPriority="high"
+              className="size-full rounded-full object-cover object-[85%_center]"
+            />
+            <span aria-hidden className="absolute inset-0 rounded-full bg-[#5c049c]/20 mix-blend-color" />
           </div>
-
-          <nav aria-label={t('home.paths.title')} className="mt-8">
-            <p className="text-xs font-semibold tracking-[0.16em] text-muted-foreground uppercase">
-              {t('home.paths.title')}
-            </p>
-            <ul className="mt-3 flex flex-wrap justify-center gap-2 lg:justify-start">
-              {PATHS.map((p, i) => (
-                <motion.li
-                  key={p.to}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4, delay: 0.5 + i * 0.06, ease }}
-                >
-                  <Link
-                    to={p.to}
-                    className="inline-flex h-9 items-center rounded-full border bg-card/50 px-3.5 text-sm font-medium backdrop-blur transition hover:-translate-y-0.5 hover:border-primary/60 hover:text-primary focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
-                  >
-                    {t(p.label)}
-                  </Link>
-                </motion.li>
-              ))}
-            </ul>
-          </nav>
-        </motion.div>
-
-        {/* Right half: the 3D scene shows through; glass badges float around it (desktop only). */}
-        <div className="relative hidden h-[34rem] lg:block" aria-hidden>
-          <FloatingBadge
-            className="top-[6%] left-[2%]"
-            delay={0.7}
-            icon={<Users />}
-            value={t('home.badges.studentsValue')}
-            label={t('home.badges.students')}
-          />
-          <FloatingBadge
-            className="top-[44%] right-[0%]"
-            delay={0.85}
-            icon={<GraduationCap />}
-            value="200+"
-            label={t('home.badges.careers')}
-          />
-          <FloatingBadge
-            className="bottom-[6%] left-[12%]"
-            delay={1}
-            icon={<HeartHandshake />}
-            value={t('home.badges.freeValue')}
-            label={t('home.badges.counselling')}
-          />
         </div>
       </div>
 
-      <a
-        href="#how-title"
-        className="absolute bottom-5 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-1 text-xs text-muted-foreground transition hover:text-foreground lg:flex"
-      >
-        {t('home.scrollCue')}
-        <ChevronDown className="size-4 motion-safe:animate-bounce" aria-hidden />
-      </a>
-
       <CutoffCalculatorDialog open={calcOpen} onOpenChange={setCalcOpen} />
     </section>
-  );
-}
-
-/** Students growing into graduates and professionals, as a band right below the hero. */
-export function HeroBanner() {
-  const { t } = useTranslation();
-  return (
-    <div className="relative -mt-4 overflow-hidden">
-      <img
-        src="/images/brand/careers-banner.svg"
-        alt={t('home.bannerAlt')}
-        width={1290}
-        height={506}
-        loading="lazy"
-        className="mx-auto w-full max-w-5xl px-4 opacity-90 [mask-image:linear-gradient(to_bottom,black_70%,transparent)]"
-      />
-    </div>
-  );
-}
-
-function FloatingBadge({
-  className,
-  delay,
-  icon,
-  value,
-  label,
-}: {
-  className: string;
-  delay: number;
-  icon: ReactNode;
-  value: string;
-  label: string;
-}) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 16, scale: 0.95 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{ duration: 0.6, delay, ease }}
-      className={cn('absolute', className)}
-    >
-      {/* Gentle bob, offset per badge so they never move in sync. */}
-      <div
-        className="flex items-center gap-3 rounded-2xl border border-white/10 bg-card/45 px-4 py-3 shadow-2xl shadow-black/30 backdrop-blur-xl motion-safe:animate-[float_6s_ease-in-out_infinite]"
-        style={{ animationDelay: `${delay * 1.6}s` }}
-      >
-        <span className="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-primary to-[#f2b48f] text-primary-foreground [&_svg]:size-5">
-          {icon}
-        </span>
-        <span>
-          <span className="block font-serif text-xl leading-tight font-semibold">{value}</span>
-          <span className="block text-xs text-muted-foreground">{label}</span>
-        </span>
-      </div>
-    </motion.div>
   );
 }

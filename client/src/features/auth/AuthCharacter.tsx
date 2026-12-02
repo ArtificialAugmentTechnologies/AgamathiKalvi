@@ -2,10 +2,10 @@ import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
 
-const INK = '#1c1714';
-const CLAY = '#e0866a';
-const ACCENT = '#e8603c';
-const BLUSH = '#f6c3b4';
+const INK = '#16043e';
+const CLAY = '#863ad5';
+const ACCENT = '#f8c105';
+const BLUSH = '#d9c4f5';
 
 /** Small four-point star; `delay` offsets the twinkle so they never pulse together. */
 function Star({ x, y, r, delay }: { x: number; y: number; r: number; delay: number }) {
@@ -76,7 +76,7 @@ export function AuthCharacter({
             dominantBaseline="middle"
             fontSize={fontSize}
             fontWeight="800"
-            fill={ACCENT}
+            fill="#5c049c"
             fontFamily="inherit"
           >
             {greeting}
@@ -112,7 +112,7 @@ export function AuthCharacter({
 
       {/* The student: floats up and down. */}
       <g className="motion-safe:animate-[float_6s_ease-in-out_infinite]">
-        <ellipse cx="262" cy="404" rx="128" ry="13" fill="#d9d6d0" stroke={INK} strokeWidth="5" />
+        <ellipse cx="262" cy="404" rx="128" ry="13" fill="#e0d9f0" stroke={INK} strokeWidth="5" />
         {/* Shirt */}
         <path
           d="M182 400C184 344 214 312 262 310C312 312 340 344 344 400Z"
